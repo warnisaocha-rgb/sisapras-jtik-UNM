@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SI-SAPRAS JTIK FT UNM - Verifikasi Bebas Sarpras</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-navy: #0F172A;
+      --sidebar-navy: #16192E;
+      --accent-orange: #ED7411;
+      --accent-orange-hover: #D96509;
+      --accent-blue: #0091FF;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-dark: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --text-subtle: #94A3B8;
+      --border-color: #E2E8F0;
+      --border-subtle: #F1F5F9;
+      --success-green: #16A34A;
+      --danger-red: #DC2626;
+      --warning-amber: #D97706;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* FULLPAGE PORTAL LAYOUT */
+    .portal-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* SIDEBAR KONSISTEN (UNIFIED 220PX) */
+    .sidebar {
+      width: 220px;
+      min-width: 220px;
+      background: #16192E;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      min-height: 100vh;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 18px 14px 14px 14px;
+      user-select: none;
+    }
+
+    .sidebar-brand {
+      padding: 6px 8px 16px 8px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-header-label {
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #64748B;
+      font-weight: 700;
+      padding: 8px 10px 4px 10px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8.5px 12px;
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+
+    .nav-item.active {
+      background-color: #ED7411 !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+    }
+
+    .nav-left-part {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-badge-count {
+      background: #ED7411;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .nav-item.active .nav-badge-count {
+      background: #FFFFFF !important;
+      color: #ED7411 !important;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 9px;
+      color: #515F7C;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 24px 28px 24px;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* NOTIFIKASI BANNER */
+    .alert-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .alert-banner.success {
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #166534;
+    }
+
+    .alert-banner.error {
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+    }
+
+    /* PAGE HEADER ROW */
+    .page-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .page-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      letter-spacing: -0.2px;
+    }
+
+    .header-divider {
+      color: var(--primary-navy, #08296E);
+      font-weight: 400;
+      font-size: 14px;
+      margin: 0 4px;
+      line-height: 1;
+    }
+
+    @media (max-width: 1100px) {
+      .header-divider {
+        display: none;
+      }
+    }
+
+    /* TOOLBAR ROW 1: SEGMENTED BUTTONS */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      background: #FFFFFF;
+      color: #475569;
+      border: 1.2px solid #CBD5E1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+
+    .filter-btn.active {
+      background: var(--primary-navy);
+      color: #FFFFFF;
+      border-color: var(--primary-navy);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.15);
+    }
+
+    .filter-btn .btn-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1.5px 7.5px;
+      border-radius: 12px;
+      background: #E2E8F0;
+      color: #475569;
+      line-height: 1.2;
+    }
+
+    .filter-btn.active .btn-badge {
+      background: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    /* TOOLBAR ROW 2: DROPDOWNS + SEARCH */
+    .filter-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .select-pill {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1.2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.2px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 0 12px;
+      height: 34px;
+      width: 280px;
+      position: relative;
+      transition: all 0.15s;
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 145, 255, 0.1);
+    }
+
+    .search-input-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      color: var(--text-dark);
+      width: 100%;
+      padding-left: 8px;
+    }
+
+    .search-input-box input::placeholder {
+      color: #94A3B8;
+      font-size: 11px;
+    }
+
+    /* TABLE CARD */
+    .table-card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      overflow: visible;
+    }
+
+    .table-caption-bar {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .table-caption-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      letter-spacing: -0.1px;
+      text-transform: uppercase;
+    }
+
+    .approval-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .approval-table th {
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 11px 16px;
+      border-bottom: 1.5px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .approval-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      color: #334155;
+      font-size: 11px;
+    }
+
+    .approval-table tbody tr:hover {
+      background-color: #F8FAFC;
+    }
+
+    .row-striped {
+      background-color: #FCFDFE;
+    }
+
+    /* TYPOGRAPHY KOLOM */
+    .bbs-id {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      display: block;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+    }
+
+    .bbs-date {
+      font-size: 10.5px;
+      color: #64748B;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .mhs-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: block;
+      line-height: 1.25;
+    }
+
+    .mhs-nim {
+      font-size: 10px;
+      color: #64748B;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .mhs-class {
+      font-size: 9.5px;
+      color: #475569;
+      display: block;
+      margin-top: 1px;
+      font-weight: 500;
+    }
+
+    /* STACK 3 RUANGAN STATUS */
+    .room-status-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .room-status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .room-status-pill.bebas {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #BBF7D0;
+    }
+
+    .room-status-pill.tertahan {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #FECACA;
+    }
+
+    .room-status-pill.belum_cek {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+
+    /* TANGGUNGAN KHUSUS LAB INI */
+    .liability-box {
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 140px;
+      line-height: 1.35;
+    }
+
+    .liability-box.clean {
+      border: 1.2px dashed #94A3B8;
+      background: #F8FAFC;
+      color: #334155;
+    }
+
+    .liability-box.waiting {
+      border: 1.2px solid #FCD34D;
+      background: #FFFBEB;
+      color: #B45309;
+    }
+
+    .liability-box.held {
+      border: 1.2px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+
+    /* 3-DOTS ACTION DROPDOWN (YOUTUBE STYLE) */
+    .action-dropdown-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .btn-action-dots {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      outline: none;
+      padding: 0;
+    }
+
+    .btn-action-dots:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+      border-color: #CBD5E1;
+      transform: scale(1.05);
+    }
+
+    .btn-action-dots:active,
+    .btn-action-dots.active {
+      background: #CBD5E1;
+      color: #0F172A;
+    }
+
+    .action-dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 5px);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+      padding: 6px;
+      min-width: 175px;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .action-dropdown-menu.show {
+      display: flex;
+      animation: fadeInMenu 0.12s ease-out;
+    }
+
+    .action-dropdown-menu.drop-up {
+      top: auto;
+      bottom: calc(100% + 5px);
+    }
+
+    @keyframes fadeInMenu {
+      from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .action-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: #1E293B;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .action-menu-item:hover {
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .action-menu-item svg {
+      flex-shrink: 0;
+      color: #64748B;
+      transition: color 0.12s;
+    }
+
+    .action-menu-item:hover svg {
+      color: #0F172A;
+    }
+
+    .action-menu-item.action-menu-success {
+      color: #15803D;
+    }
+
+    .action-menu-item.action-menu-success svg {
+      color: #15803D;
+    }
+
+    .action-menu-item.action-menu-success:hover {
+      background: #F0FDF4;
+      color: #166534;
+    }
+
+    .action-menu-item.action-menu-danger {
+      color: #DC2626;
+    }
+
+    .action-menu-item.action-menu-danger svg {
+      color: #DC2626;
+    }
+
+    .action-menu-item.action-menu-danger:hover {
+      background: #FEF2F2;
+      color: #B91C1C;
+    }
+
+    .action-menu-divider {
+      height: 1px;
+      background: #F1F5F9;
+      margin: 3px 0;
+    }
+
+    /* AKSI BUTTONS (SINGLE CONTEXTUAL ACTION) */
+    .btn-action-green {
+      background: var(--success-green);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-action-green:hover {
+      background: #15803D;
+      transform: translateY(-1px);
+    }
+
+    .btn-action-navy {
+      background: var(--primary-navy);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+    }
+
+    .btn-action-navy:hover {
+      background: #1E293B;
+      transform: translateY(-1px);
+    }
+
+    .btn-action-outline {
+      background: #FFFFFF;
+      color: #334155;
+      border: 1.2px solid #CBD5E1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action-outline:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+      border-color: #94A3B8;
+    }
+
+    /* MODAL OVERLAY & DIALOG */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 640px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      border: 1px solid #CBD5E1;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .btn-close-modal {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748B;
+      font-size: 18px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+
+    .btn-close-modal:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #F8FAFC;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+
+    .btn-cancel {
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: 1.2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-cancel:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+
+    .btn-orange-download {
+      padding: 8.5px 20px;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent-orange);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s;
+    }
+
+    .btn-orange-download:hover {
+      background: var(--accent-orange-hover);
+    }
+
+    /* CARD VERIFIKASI 3 RUANGAN DI MODAL */
+    .room-cert-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .room-cert-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .room-cert-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-navy);
+    }
+
+    .room-cert-sub {
+      font-size: 9.5px;
+      color: #64748B;
+    }
+
+    .room-cert-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    .room-cert-badge.bebas {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    .room-cert-badge.tertahan {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+
+    .room-cert-badge.belum_cek {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    /* BADGE ASSET CODE & METADATA (PERSIS DENGAN ALAT & BAHAN) */
+    .badge-asset-code {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #08296E;
+      letter-spacing: -0.2px;
+    }
+
+    .asset-name-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 2px;
+    }
+
+    .asset-spec-text {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* RACK LOCATION */
+    .rack-label-tag {
+      font-size: 7.5px;
+      font-weight: 800;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1px;
+    }
+    .rack-location-title {
+      font-size: 9px;
+      font-weight: 600;
+      color: #1E293B;
+    }
+
+    /* STACKED STOCK BOXES (TOTAL / READY) */
+    .stock-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 95px;
+      margin: 0 auto;
+    }
+
+    .stock-box-total {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2.5px 6px;
+      border-radius: 4px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .stock-box-ready {
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #15803D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2.5px 6px;
+      border-radius: 4px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* CONDITION BADGE */
+    .condition-badge {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .condition-baik {
+      background: #F0FDF4;
+      border: 1.2px solid #22C55E;
+      color: #16A34A;
+    }
+    .condition-rusak {
+      background: #FEF2F2;
+      border: 1.2px solid #F87171;
+      color: #DC2626;
+    }
+    .condition-perbaikan {
+      background: #FFFBEB;
+      border: 1.2px solid #F59E0B;
+      color: #D97706;
+    }
+
+    /* TABLE FOOTER SUMMARY CARD (PERSIS ALAT & BAHAN) */
+    .table-footer-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      margin-top: 14px;
+    }
+
+    .rekap-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-navy);
+    }
+
+    .rekap-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* TOMBOL RUANGAN & DROPDOWN PROFIL HEADER */
+    .btn-header-room {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5.5px 12px;
+      border-radius: 6px;
+      border: 1px solid #1E293B;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .btn-header-room:hover {
+      background: #1E293B;
+      border-color: #ED7411;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+    .btn-header-room:active {
+      transform: translateY(0);
+    }
+
+    .btn-header-pengelola {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 1px solid #BFDBFE;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .btn-header-pengelola:hover {
+      background: #DBEAFE;
+      border-color: #93C5FD;
+    }
+
+    .user-dropdown-panel {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 10px 20px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -2px rgba(15, 23, 42, 0.05);
+      width: 240px;
+      padding: 6px;
+      z-index: 1000;
+      text-align: left;
+      animation: dropdownFadeIn 0.15s ease-out;
+    }
+    @keyframes dropdownFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-dropdown-header-card {
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #F8FAFC;
+      border: 1px solid #EDF2F7;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 5px;
+    }
+    .user-dropdown-header-card:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
+    .user-avatar-initial {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #08296E, #ED7411);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-dropdown-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .user-dropdown-email {
+      font-size: 8.5px;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .user-dropdown-tag {
+      font-size: 8.5px;
+      color: #ED7411;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .user-dropdown-links {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .user-dropdown-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .user-dropdown-btn:hover {
+      background: #F1F5F9;
+      color: #08296E;
+    }
+    .user-dropdown-btn svg {
+      flex-shrink: 0;
+      stroke: #64748B;
+      transition: stroke 0.15s ease;
+    }
+    .user-dropdown-btn:hover svg {
+      stroke: #08296E;
+    }
+
+    .user-dropdown-sep {
+      height: 1px;
+      background: #E2E8F0;
+      margin: 4px 0;
+    }
+
+    .user-dropdown-btn.logout {
+      color: var(--danger-red);
+      font-weight: 600;
+    }
+    .user-dropdown-btn.logout:hover {
+      background: #FEF2F2;
+      color: #B91C1C;
+    }
+    .user-dropdown-btn.logout svg {
+      stroke: var(--danger-red);
+    }
+    .user-dropdown-btn.logout:hover svg {
+      stroke: #B91C1C;
+    }
+
+    /* PENYERAGAMAN DESAIN: PLUS JAKARTA SANS, TIPOGRAFI LEGA & BORDER HALUS */
+    body, button, input, select, textarea {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .portal-layout { grid-template-columns: 240px 1fr; }
+    .sidebar { width: 240px; min-width: 240px; padding: 20px 15px 16px 15px; }
+    .nav-header-label { font-size: 10px; padding: 12px 10px 5px 10px; }
+    .nav-item { font-size: 13px; padding: 10px 12px; }
+    .nav-badge-count, .badge-sidebar { font-size: 10.5px; padding: 2px 7px; }
+    .sidebar-footer { font-size: 11px; }
+
+    .workspace, .main-content { padding: 24px 32px; gap: 18px; }
+    .page-title { font-size: 18px; letter-spacing: -0.3px; }
+    .page-subtitle { font-size: 12.5px; }
+    .btn-header-room, .badge-role-pill { font-size: 12.5px; height: 38px; padding: 0 14px; }
+    .user-dropdown-panel { width: 255px; border-color: #E2E8F0; }
+    .user-dropdown-name { font-size: 12.5px; }
+    .user-dropdown-email, .user-dropdown-tag { font-size: 10.5px; }
+    .user-dropdown-btn { font-size: 12.5px; padding: 8.5px 10px; }
+
+    .table-card, .card-panel, .kpi-card, .stat-card, .filter-bar, .toolbar-card {
+      border-color: #E5E7EB;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    table th {
+      background: #F8FAFC !important;
+      color: #475569 !important;
+      font-size: 11.5px !important;
+      font-weight: 700 !important;
+      padding: 12px 16px !important;
+      border-bottom: 1.5px solid #E2E8F0 !important;
+    }
+    table td {
+      font-size: 12.5px;
+      padding: 13px 16px !important;
+      border-bottom: 1px solid #F1F5F9 !important;
+    }
+    .form-label, .modal-body label { font-size: 12px; }
+    .form-input, .form-select, .form-textarea, .search-input { font-size: 12.5px; padding: 9px 12px; border-color: #D8DEE9; }
+    .btn-modal-cancel, .btn-modal-submit-green, .btn-modal-submit-red { font-size: 12.5px; padding: 9px 16px; }
+
+    /* PEMBERSIHAN ALL-CAPS, PENINGKATAN UKURAN TEKS MINI & TOMBOL TABEL TENANG */
+    .nav-header-label,
+    .page-title,
+    .table-header-title,
+    .section-title,
+    .modal-title,
+    .modal-header h2,
+    .modal-header h3,
+    .form-label,
+    .modal-body label,
+    .rack-label-tag,
+    .condition-badge,
+    .status-badge,
+    .badge-status,
+    .unit-tag,
+    .role-badge,
+    .kpi-label,
+    .stat-label,
+    table th {
+      text-transform: none !important;
+      letter-spacing: -0.1px !important;
+    }
+
+    /* Ukuran teks minimum yang nyaman dibaca (tidak ada lagi 7.5px - 10px) */
+    .rack-label-tag { font-size: 11px !important; font-weight: 600 !important; color: #64748B !important; }
+    .rack-location-title { font-size: 12px !important; font-weight: 600 !important; color: #1E293B !important; }
+    .asset-name-title, .student-name, .user-name { font-size: 13px !important; }
+    .asset-spec-text, .student-nim, .student-prodi, .trx-date, .trx-time, .sub-meta { font-size: 11.5px !important; }
+    .trx-id, .badge-asset-code, .room-code-badge { font-size: 12px !important; }
+    .condition-badge, .status-badge, .badge-status, .role-badge {
+      font-size: 11.5px !important;
+      padding: 4px 10px !important;
+      border-radius: 6px !important;
+      font-weight: 600 !important;
+    }
+
+    /* Tombol Aksi Baris Tabel yang Lebih Tenang (Soft-Tinted / Outline) */
+    .btn-verify-action,
+    .btn-action-navy,
+    .btn-detail-pill {
+      background: #F8FAFC !important;
+      color: #08296E !important;
+      border: 1.2px solid #CBD5E1 !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      padding: 7px 14px !important;
+      border-radius: 7px !important;
+      box-shadow: none !important;
+      text-transform: none !important;
+    }
+    .btn-verify-action:hover,
+    .btn-action-navy:hover,
+    .btn-detail-pill:hover {
+      background: #08296E !important;
+      color: #FFFFFF !important;
+      border-color: #08296E !important;
+      transform: none !important;
+    }
+    .btn-action-green {
+      background: #F0FDF4 !important;
+      color: #15803D !important;
+      border: 1.2px solid #86EFAC !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      padding: 7px 14px !important;
+      border-radius: 7px !important;
+      box-shadow: none !important;
+      text-transform: none !important;
+    }
+    .btn-action-green:hover {
+      background: #15803D !important;
+      color: #FFFFFF !important;
+      border-color: #15803D !important;
+      transform: none !important;
+    }
+    .btn-action-outline {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      padding: 7px 14px !important;
+      border-radius: 7px !important;
+      text-transform: none !important;
+    }
+    .btn-action-dots {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 8px !important;
+      background: #F8FAFC !important;
+      border: 1px solid #E2E8F0 !important;
+    }
+    .btn-action-dots:hover {
+      background: #EFF6FF !important;
+      color: #08296E !important;
+      border-color: #BFDBFE !important;
+      transform: none !important;
+    }
+    .action-menu-item {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 12.5px !important;
+      padding: 8px 12px !important;
+      text-transform: none !important;
+    }
+
+    /* Penyeragaman Dropdown Profil Header Admin dengan Mahasiswa & Pengelola */
+    .btn-header-admin, .badge-admin-role {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      height: 38px !important;
+      padding: 0 14px !important;
+      border-radius: 8px !important;
+    }
+    .user-dropdown-panel, .user-dropdown-menu {
+      width: 255px !important;
+      border-color: #E2E8F0 !important;
+      border-radius: 10px !important;
+      padding: 8px !important;
+    }
+    .user-dropdown-name { font-size: 12.5px !important; }
+    .user-dropdown-email, .user-dropdown-tag { font-size: 11px !important; }
+    .user-dropdown-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 12.5px !important;
+      padding: 8.5px 10px !important;
+    }
+  </style>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'pembukaan.html_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+</head>
+<body>
+
+  <!-- FULLPAGE PORTAL LAYOUT -->
+  <div class="portal-layout">
+
+    <!-- SIDEBAR (PERSISTEN & KONSISTEN) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="images/logo-unm-white.png" alt="UNM SI-SAPRAS JTIK" class="brand-logo-img">
+      </div>
+
+      <!-- MENU NAVIGASI -->
+      <nav class="sidebar-nav">
+        <div class="nav-header-label">Menu Pengelola</div>
+
+        <!-- 1. Persetujuan Pinjam -->
+        <a href="pengelola-dashboard.html" class="nav-item ">
+          <div class="nav-left-part">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Persetujuan Pinjam</span>
+          </div>
+                      <span class="nav-badge-count">2</span>
+                  </a>
+
+        <!-- 2. Riwayat Keputusan -->
+        <a href="pengelola-riwayat.html" class="nav-item ">
+          <div class="nav-left-part">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Riwayat Keputusan</span>
+          </div>
+        </a>
+
+        <!-- 3. Verifikasi Pengembalian -->
+        <a href="pengelola-pengembalian.html" class="nav-item ">
+          <div class="nav-left-part">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+            <span>Verifikasi Pengembalian</span>
+          </div>
+                      <span class="nav-badge-count">2</span>
+                  </a>
+
+        <!-- 4. Verifikasi Bebas Pinjam -->
+        <a href="pengelola-bebas-pinjam.html" class="nav-item active">
+          <div class="nav-left-part">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+            <span>Verifikasi Bebas Pinjam</span>
+          </div>
+                  </a>
+
+        <!-- 5. Cek Stok -->
+        <a href="javascript:void(0)" onclick="openRoomInfoModal()" class="nav-item" title="Cek Stok &amp; Ketersediaan Sarpras Ruangan">
+          <div class="nav-left-part">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Cek Stok</span>
+          </div>
+        </a>
+      </nav>
+
+      <!-- FOOTER -->
+      <div class="sidebar-footer">
+        SI-SAPRAS JTIK FT UNM
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+
+      <!-- NOTIFIKASI SUKSES / ERROR -->
+      
+      
+      <!-- PAGE HEADER -->
+      <div class="page-header-row">
+        <div style="display: flex; align-items: baseline; gap: 8px;">
+          <h1 class="page-title">Verifikasi Bebas Sarpras</h1>
+          <span class="header-divider">|</span>
+          <span style="font-size: 11px; color: #64748B;">Pengecekan tanggungan sarpras Bengkel IT</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <!-- Tombol Ruangan (Buka Info Ruangan & Cek Stok) -->
+          <button type="button" class="btn-header-room" onclick="openRoomInfoModal()" title="Klik untuk Informasi Ruangan &amp; Cek Stok Sarpras">
+            <span>Bengkel IT</span>
+          </button>
+
+          <div style="position: relative;">
+            <button type="button" id="pengelolaBtn" onclick="togglePengelolaDropdown(event)" class="btn-header-pengelola" title="Menu Akun Pengelola">
+              <span>Pengelola</span>
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <!-- Dropdown Profil & Menu Fungsional -->
+            <div id="pengelolaDropdown" class="user-dropdown-panel" style="display: none;">
+              <!-- Header Profil (Klik untuk Buka Profil Saya) -->
+              <div class="user-dropdown-header-card" onclick="openProfileModal()" title="Klik untuk lihat / ubah Profil">
+                <div class="user-avatar-initial">F</div>
+                <div style="flex: 1; min-width: 0;">
+                  <div class="user-dropdown-name">Fahrul, S.Pd., M.T.</div>
+                  <div class="user-dropdown-email">pengelola.bengkel@unm.ac.id</div>
+                  <div class="user-dropdown-tag">Bengkel IT</div>
+                </div>
+              </div>
+
+              <!-- Menu Aksi Fungsional -->
+              <div class="user-dropdown-links">
+                <!-- 1. Profil Saya -->
+                <button type="button" class="user-dropdown-btn" onclick="openProfileModal()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>Profil Saya</span>
+                </button>
+
+                <!-- 2. Ganti Kata Sandi -->
+                <button type="button" class="user-dropdown-btn" onclick="openChangePasswordModal()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>Ganti Kata Sandi</span>
+                </button>
+
+                <div class="user-dropdown-sep"></div>
+
+                <!-- 4. Keluar (Logout) -->
+                <form action="login.html" method="POST" style="margin:0;">
+                  <input type="hidden" name="_token" value="BO6gQSag8s7piORu8jxeH7o7GIDHD5rDTn8297Bp" autocomplete="off">                  <button type="submit" class="user-dropdown-btn logout">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Keluar (Logout)</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLBAR ROW 1: SEGMENTED BUTTONS STATUS -->
+      <div class="toolbar-row">
+        <div class="filter-btn-group">
+          <a href="pengelola-bebas-pinjam.html?status=semua"
+             class="filter-btn active"
+             title="Tampilkan seluruh pengajuan">
+            <span>Semua Status</span>
+            <span class="btn-badge">3</span>
+          </a>
+
+          <a href="pengelola-bebas-pinjam.html?status=bebas"
+             class="filter-btn "
+             title="Telah bebas dari seluruh ruangan">
+            <span>Bebas (Full Lab)</span>
+            <span class="btn-badge">1</span>
+          </a>
+
+          <a href="pengelola-bebas-pinjam.html?status=tertahan"
+             class="filter-btn "
+             title="Pengajuan yang ditolak karena tanggungan">
+            <span>Ditolak</span>
+            <span class="btn-badge">1</span>
+          </a>
+
+          <a href="pengelola-bebas-pinjam.html?status=belum_cek"
+             class="filter-btn "
+             title="Belum diverifikasi di lab ini">
+            <span>Belum Cek</span>
+            <span class="btn-badge">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- TOOLBAR ROW 2: FILTERS & SEARCH -->
+      <form method="GET" action="pengelola-bebas-pinjam.html" class="filter-controls-row">
+        <input type="hidden" name="status" value="semua">
+        
+        <div class="controls-left">
+          <select name="prodi" class="select-pill" onchange="this.form.submit()">
+            <option value="all">Semua Kelas &amp; Prodi</option>
+            <option value="PTIK" >Pendidikan Teknik Informatika dan Komputer (PTIK)</option>
+            <option value="Teknik Komputer" >Teknik Komputer (TEKOM)</option>
+          </select>
+
+          <select class="select-pill" onchange="this.form.submit()">
+            <option>Semua Otoritas Ruangan</option>
+            <option>Bengkel IT</option>
+            <option>Laboratorium</option>
+            <option>Administrasi</option>
+          </select>
+
+          <div class="search-input-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" name="search" value="" placeholder="Cari Nama / NIM Mahasiswa...">
+                      </div>
+        </div>
+
+        <div style="font-size: 11px; color: #64748B;">
+          Menampilkan <strong>3</strong> Mahasiswa
+        </div>
+      </form>
+
+      <!-- DAFTAR PENGAJUAN BEBAS SARPRAS TABLE CARD -->
+      <div class="table-card">
+        <div class="table-caption-bar">
+          <span class="table-caption-title">Daftar Pengajuan Bebas Sarpras Mahasiswa</span>
+          <span style="font-size:11px; color:#64748B;">Otoritas Verifikasi: <strong>Bengkel IT</strong></span>
+        </div>
+
+        <table class="approval-table">
+          <thead>
+            <tr>
+              <th style="width: 17%;">No. Pengajuan &amp; Tgl</th>
+              <th style="width: 25%;">Identitas Mahasiswa</th>
+              <th style="width: 25%;">Status 3 Ruangan</th>
+              <th style="width: 18%; text-align: center;">Tanggungan Khusus Lab Ini</th>
+              <th style="width: 15%; text-align: center;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+                        <tr class="">
+              <!-- KOLOM 1: NO PENGAJUAN & TGL -->
+              <td>
+                <span class="bbs-id">BP-2026-0003</span>
+                <span class="bbs-date">18/11/2026</span>
+              </td>
+
+              <!-- KOLOM 2: IDENTITAS MAHASISWA -->
+              <td>
+                <span class="mhs-name">Warnisyah Armin</span>
+                <span class="mhs-nim">NIM: 250210500034</span>
+                <span class="mhs-class">TEKOM C 25</span>
+              </td>
+
+              <!-- KOLOM 3: STATUS 3 RUANGAN -->
+                            <td>
+                <div class="room-status-stack">
+                  <!-- 1. Bengkel IT -->
+                  <div class="room-status-pill belum_cek">
+                    <span>Bengkel IT</span>
+                    <span>Menunggu</span>
+                  </div>
+
+                  <!-- 2. Laboratorium -->
+                  <div class="room-status-pill tertahan">
+                    <span>Laboratorium</span>
+                    <span>Ditolak</span>
+                  </div>
+
+                  <!-- 3. Administrasi -->
+                  <div class="room-status-pill belum_cek">
+                    <span>Administrasi</span>
+                    <span>Menunggu</span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- KOLOM 4: TANGGUNGAN KHUSUS UNIT INI -->
+              <td style="text-align: center; vertical-align: middle;">
+                                  <div class="liability-box waiting">
+                    <span>3 Pinjaman Aktif</span>
+                    <span style="font-size: 11.5px; opacity: 0.9;">(Status: Menunggu)</span>
+                  </div>
+                              </td>
+
+              <!-- KOLOM 5: AKSI (3-DOTS ACTION DROPDOWN) -->
+              <td style="text-align: center; vertical-align: middle; position: relative;">
+                <div class="action-dropdown-wrap">
+                  <button type="button" class="btn-action-dots" onclick="toggleActionMenu(event, this)" title="Pilihan Aksi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="5" cy="12" r="2"/>
+                      <circle cx="12" cy="12" r="2"/>
+                      <circle cx="19" cy="12" r="2"/>
+                    </svg>
+                  </button>
+
+                  <div class="action-dropdown-menu">
+                    <!-- 1. LIHAT DETAIL (HANYA BACA) -->
+                    <button type="button" class="action-menu-item" onclick='closeAllActionMenus(); openDetailModal({&quot;id&quot;:3,&quot;kode_pengajuan&quot;:&quot;BP-2026-0003&quot;,&quot;user_id&quot;:28,&quot;keperluan&quot;:&quot;Pemberkasan Yudisium &amp; Wisuda Sarjana FT UNM&quot;,&quot;tgl_pengajuan&quot;:&quot;2026-11-18 23:09:16&quot;,&quot;status_lab_komputer&quot;:&quot;tertahan&quot;,&quot;petugas_lab_komputer&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;tgl_lab_komputer&quot;:&quot;2026-11-18 23:54:34&quot;,&quot;catatan_lab_komputer&quot;:&quot;Terdapat 1 unit alat sarpras di ruangan ini yang belum dikembalikan atau formulir pengembalian belum divalidasi laboran.&quot;,&quot;status_lab_jaringan&quot;:&quot;belum_cek&quot;,&quot;petugas_lab_jaringan&quot;:null,&quot;tgl_lab_jaringan&quot;:null,&quot;catatan_lab_jaringan&quot;:null,&quot;status_ruang_inventaris&quot;:&quot;belum_cek&quot;,&quot;petugas_ruang_inventaris&quot;:null,&quot;tgl_ruang_inventaris&quot;:null,&quot;catatan_ruang_inventaris&quot;:null,&quot;status_final&quot;:&quot;tertahan&quot;,&quot;tgl_disahkan_final&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T23:09:16.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T23:54:34.000000Z&quot;,&quot;active_loans&quot;:[{&quot;id&quot;:8,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0008&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-18 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-19 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;untuk uTS&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;menunggu_verifikasi&quot;,&quot;catatan_pengelola&quot;:null,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;belum_kembali&quot;,&quot;created_at&quot;:&quot;2026-11-18T02:43:31.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:43:31.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-02&quot;,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:16,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;}},{&quot;id&quot;:21,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:&quot;pengembalian\/2g4LBBSmfFQLBRTRfV0EfJoj3PSJYV5I0yJVxtd7.jpg&quot;,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:49:19.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-02&quot;,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:16,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;}},{&quot;id&quot;:22,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:42,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T07:14:15.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;sarpras&quot;:{&quot;id&quot;:42,&quot;kode_sarpras&quot;:&quot;RST-KIT-01&quot;,&quot;nama_sarpras&quot;:&quot;Resistor&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-01&quot;,&quot;jumlah_total&quot;:50,&quot;jumlah_tersedia&quot;:48,&quot;maks_pinjam&quot;:5,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Resistor Metal Film Assorted Kit 1\/4W (10\u03a9 - 1M\u03a9, Toleransi 1%)&quot;,&quot;foto&quot;:&quot;sarpras\/resistor.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-18T01:55:07.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;}}],&quot;loan_count&quot;:3,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:56.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}}})'>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                      <span>Lihat Detail</span>
+                    </button>
+
+                    <!-- 2. SAHKAN BEBAS (KHUSUS UNIT PENGELOLA INI) -->
+                                        <form action="pengelola-bebas-pinjam.html/3/sahkan" method="POST" style="margin:0; width:100%;">
+                      <input type="hidden" name="_token" value="BO6gQSag8s7piORu8jxeH7o7GIDHD5rDTn8297Bp" autocomplete="off">                      <button type="submit" class="action-menu-item action-menu-success">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Sahkan Bebas (Bengkel IT)</span>
+                      </button>
+                    </form>
+                    
+                    <!-- 3. TOLAK -->
+                                        <button type="button" class="action-menu-item action-menu-danger" onclick='closeAllActionMenus(); openTolakModal({&quot;id&quot;:3,&quot;kode_pengajuan&quot;:&quot;BP-2026-0003&quot;,&quot;user_id&quot;:28,&quot;keperluan&quot;:&quot;Pemberkasan Yudisium &amp; Wisuda Sarjana FT UNM&quot;,&quot;tgl_pengajuan&quot;:&quot;2026-11-18 23:09:16&quot;,&quot;status_lab_komputer&quot;:&quot;tertahan&quot;,&quot;petugas_lab_komputer&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;tgl_lab_komputer&quot;:&quot;2026-11-18 23:54:34&quot;,&quot;catatan_lab_komputer&quot;:&quot;Terdapat 1 unit alat sarpras di ruangan ini yang belum dikembalikan atau formulir pengembalian belum divalidasi laboran.&quot;,&quot;status_lab_jaringan&quot;:&quot;belum_cek&quot;,&quot;petugas_lab_jaringan&quot;:null,&quot;tgl_lab_jaringan&quot;:null,&quot;catatan_lab_jaringan&quot;:null,&quot;status_ruang_inventaris&quot;:&quot;belum_cek&quot;,&quot;petugas_ruang_inventaris&quot;:null,&quot;tgl_ruang_inventaris&quot;:null,&quot;catatan_ruang_inventaris&quot;:null,&quot;status_final&quot;:&quot;tertahan&quot;,&quot;tgl_disahkan_final&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T23:09:16.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T23:54:34.000000Z&quot;,&quot;active_loans&quot;:[{&quot;id&quot;:8,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0008&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-18 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-19 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;untuk uTS&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;menunggu_verifikasi&quot;,&quot;catatan_pengelola&quot;:null,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;belum_kembali&quot;,&quot;created_at&quot;:&quot;2026-11-18T02:43:31.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:43:31.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-02&quot;,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:16,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;}},{&quot;id&quot;:21,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:&quot;pengembalian\/2g4LBBSmfFQLBRTRfV0EfJoj3PSJYV5I0yJVxtd7.jpg&quot;,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:49:19.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-02&quot;,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:16,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;}},{&quot;id&quot;:22,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:42,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T07:14:15.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;sarpras&quot;:{&quot;id&quot;:42,&quot;kode_sarpras&quot;:&quot;RST-KIT-01&quot;,&quot;nama_sarpras&quot;:&quot;Resistor&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-01&quot;,&quot;jumlah_total&quot;:50,&quot;jumlah_tersedia&quot;:48,&quot;maks_pinjam&quot;:5,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Resistor Metal Film Assorted Kit 1\/4W (10\u03a9 - 1M\u03a9, Toleransi 1%)&quot;,&quot;foto&quot;:&quot;sarpras\/resistor.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-18T01:55:07.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;}}],&quot;loan_count&quot;:3,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:56.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}}})'>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                      <span>Tolak</span>
+                    </button>
+                                      </div>
+                </div>
+              </td>
+            </tr>
+                        <tr class="row-striped">
+              <!-- KOLOM 1: NO PENGAJUAN & TGL -->
+              <td>
+                <span class="bbs-id">BBS-2026-040</span>
+                <span class="bbs-date">18/11/2026</span>
+              </td>
+
+              <!-- KOLOM 2: IDENTITAS MAHASISWA -->
+              <td>
+                <span class="mhs-name">Asyifa Nur Cahya Savitri</span>
+                <span class="mhs-nim">NIM: 220209501012</span>
+                <span class="mhs-class">PTIK A 24</span>
+              </td>
+
+              <!-- KOLOM 3: STATUS 3 RUANGAN -->
+                            <td>
+                <div class="room-status-stack">
+                  <!-- 1. Bengkel IT -->
+                  <div class="room-status-pill bebas">
+                    <span>Bengkel IT</span>
+                    <span>Bebas</span>
+                  </div>
+
+                  <!-- 2. Laboratorium -->
+                  <div class="room-status-pill bebas">
+                    <span>Laboratorium</span>
+                    <span>Bebas</span>
+                  </div>
+
+                  <!-- 3. Administrasi -->
+                  <div class="room-status-pill belum_cek">
+                    <span>Administrasi</span>
+                    <span>Menunggu</span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- KOLOM 4: TANGGUNGAN KHUSUS UNIT INI -->
+              <td style="text-align: center; vertical-align: middle;">
+                                  <div class="liability-box clean">
+                    <span>0 Tanggungan Fisik</span>
+                  </div>
+                              </td>
+
+              <!-- KOLOM 5: AKSI (3-DOTS ACTION DROPDOWN) -->
+              <td style="text-align: center; vertical-align: middle; position: relative;">
+                <div class="action-dropdown-wrap">
+                  <button type="button" class="btn-action-dots" onclick="toggleActionMenu(event, this)" title="Pilihan Aksi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="5" cy="12" r="2"/>
+                      <circle cx="12" cy="12" r="2"/>
+                      <circle cx="19" cy="12" r="2"/>
+                    </svg>
+                  </button>
+
+                  <div class="action-dropdown-menu">
+                    <!-- 1. LIHAT DETAIL (HANYA BACA) -->
+                    <button type="button" class="action-menu-item" onclick='closeAllActionMenus(); openDetailModal({&quot;id&quot;:1,&quot;kode_pengajuan&quot;:&quot;BBS-2026-040&quot;,&quot;user_id&quot;:4,&quot;keperluan&quot;:&quot;Persyaratan Berkas Yudisium &amp; Wisuda Sarjana Pendidikan Teknik Informatika dan Komputer FT UNM&quot;,&quot;tgl_pengajuan&quot;:&quot;2026-11-18 08:00:00&quot;,&quot;status_lab_komputer&quot;:&quot;bebas&quot;,&quot;petugas_lab_komputer&quot;:&quot;Sulaeman, S.T.&quot;,&quot;tgl_lab_komputer&quot;:&quot;2026-11-18 08:30:00&quot;,&quot;catatan_lab_komputer&quot;:&quot;Tidak ada tanggungan alat praktikum.&quot;,&quot;status_lab_jaringan&quot;:&quot;belum_cek&quot;,&quot;petugas_lab_jaringan&quot;:null,&quot;tgl_lab_jaringan&quot;:null,&quot;catatan_lab_jaringan&quot;:null,&quot;status_ruang_inventaris&quot;:&quot;bebas&quot;,&quot;petugas_ruang_inventaris&quot;:&quot;Ahmad Dahlan, S.Kom.&quot;,&quot;tgl_ruang_inventaris&quot;:&quot;2026-11-18 08:45:00&quot;,&quot;catatan_ruang_inventaris&quot;:null,&quot;status_final&quot;:&quot;belum_cek&quot;,&quot;tgl_disahkan_final&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T00:42:32.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T01:56:58.000000Z&quot;,&quot;active_loans&quot;:[],&quot;loan_count&quot;:0,&quot;user&quot;:{&quot;id&quot;:4,&quot;name&quot;:&quot;Asyifa Nur Cahya Savitri&quot;,&quot;nomor_induk&quot;:&quot;220209501012&quot;,&quot;email&quot;:&quot;220209501012@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:5,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-10T11:52:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:53.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:5,&quot;program_studi_id&quot;:1,&quot;angkatan&quot;:2024,&quot;nama_kelas&quot;:&quot;PTIK A 24&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:1,&quot;kode_prodi&quot;:&quot;PTIK&quot;,&quot;nama_prodi&quot;:&quot;Pendidikan Teknik Informatika dan Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}}})'>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                      <span>Lihat Detail</span>
+                    </button>
+
+                    <!-- 2. SAHKAN BEBAS (KHUSUS UNIT PENGELOLA INI) -->
+                    
+                    <!-- 3. TOLAK -->
+                                        <button type="button" class="action-menu-item action-menu-danger" onclick='closeAllActionMenus(); openTolakModal({&quot;id&quot;:1,&quot;kode_pengajuan&quot;:&quot;BBS-2026-040&quot;,&quot;user_id&quot;:4,&quot;keperluan&quot;:&quot;Persyaratan Berkas Yudisium &amp; Wisuda Sarjana Pendidikan Teknik Informatika dan Komputer FT UNM&quot;,&quot;tgl_pengajuan&quot;:&quot;2026-11-18 08:00:00&quot;,&quot;status_lab_komputer&quot;:&quot;bebas&quot;,&quot;petugas_lab_komputer&quot;:&quot;Sulaeman, S.T.&quot;,&quot;tgl_lab_komputer&quot;:&quot;2026-11-18 08:30:00&quot;,&quot;catatan_lab_komputer&quot;:&quot;Tidak ada tanggungan alat praktikum.&quot;,&quot;status_lab_jaringan&quot;:&quot;belum_cek&quot;,&quot;petugas_lab_jaringan&quot;:null,&quot;tgl_lab_jaringan&quot;:null,&quot;catatan_lab_jaringan&quot;:null,&quot;status_ruang_inventaris&quot;:&quot;bebas&quot;,&quot;petugas_ruang_inventaris&quot;:&quot;Ahmad Dahlan, S.Kom.&quot;,&quot;tgl_ruang_inventaris&quot;:&quot;2026-11-18 08:45:00&quot;,&quot;catatan_ruang_inventaris&quot;:null,&quot;status_final&quot;:&quot;belum_cek&quot;,&quot;tgl_disahkan_final&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T00:42:32.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T01:56:58.000000Z&quot;,&quot;active_loans&quot;:[],&quot;loan_count&quot;:0,&quot;user&quot;:{&quot;id&quot;:4,&quot;name&quot;:&quot;Asyifa Nur Cahya Savitri&quot;,&quot;nomor_induk&quot;:&quot;220209501012&quot;,&quot;email&quot;:&quot;220209501012@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:5,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-10T11:52:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:53.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:5,&quot;program_studi_id&quot;:1,&quot;angkatan&quot;:2024,&quot;nama_kelas&quot;:&quot;PTIK A 24&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:1,&quot;kode_prodi&quot;:&quot;PTIK&quot;,&quot;nama_prodi&quot;:&quot;Pendidikan Teknik Informatika dan Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}}})'>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                      <span>Tolak</span>
+                    </button>
+                                      </div>
+                </div>
+              </td>
+            </tr>
+                        <tr class="">
+              <!-- KOLOM 1: NO PENGAJUAN & TGL -->
+              <td>
+                <span class="bbs-id">BBS-2026-038</span>
+                <span class="bbs-date">15/11/2026</span>
+              </td>
+
+              <!-- KOLOM 2: IDENTITAS MAHASISWA -->
+              <td>
+                <span class="mhs-name">Nur Halizah Putri</span>
+                <span class="mhs-nim">NIM: 210209500013</span>
+                <span class="mhs-class">PTIK A 24</span>
+              </td>
+
+              <!-- KOLOM 3: STATUS 3 RUANGAN -->
+                            <td>
+                <div class="room-status-stack">
+                  <!-- 1. Bengkel IT -->
+                  <div class="room-status-pill bebas">
+                    <span>Bengkel IT</span>
+                    <span>Bebas</span>
+                  </div>
+
+                  <!-- 2. Laboratorium -->
+                  <div class="room-status-pill bebas">
+                    <span>Laboratorium</span>
+                    <span>Bebas</span>
+                  </div>
+
+                  <!-- 3. Administrasi -->
+                  <div class="room-status-pill bebas">
+                    <span>Administrasi</span>
+                    <span>Bebas</span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- KOLOM 4: TANGGUNGAN KHUSUS UNIT INI -->
+              <td style="text-align: center; vertical-align: middle;">
+                                  <div class="liability-box clean">
+                    <span>0 Tanggungan Fisik</span>
+                  </div>
+                              </td>
+
+              <!-- KOLOM 5: AKSI (3-DOTS ACTION DROPDOWN) -->
+              <td style="text-align: center; vertical-align: middle; position: relative;">
+                <div class="action-dropdown-wrap">
+                  <button type="button" class="btn-action-dots" onclick="toggleActionMenu(event, this)" title="Pilihan Aksi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="5" cy="12" r="2"/>
+                      <circle cx="12" cy="12" r="2"/>
+                      <circle cx="19" cy="12" r="2"/>
+                    </svg>
+                  </button>
+
+                  <div class="action-dropdown-menu">
+                    <!-- 1. LIHAT DETAIL (HANYA BACA) -->
+                    <button type="button" class="action-menu-item" onclick='closeAllActionMenus(); openDetailModal({&quot;id&quot;:2,&quot;kode_pengajuan&quot;:&quot;BBS-2026-038&quot;,&quot;user_id&quot;:19,&quot;keperluan&quot;:&quot;Pemberkasan Yudisium &amp; Wisuda Sarjana Jurusan Pendidikan Teknik Elektro &amp; Informatika&quot;,&quot;tgl_pengajuan&quot;:&quot;2026-11-15 09:00:00&quot;,&quot;status_lab_komputer&quot;:&quot;bebas&quot;,&quot;petugas_lab_komputer&quot;:&quot;Sulaeman, S.T.&quot;,&quot;tgl_lab_komputer&quot;:&quot;2026-11-15 09:30:00&quot;,&quot;catatan_lab_komputer&quot;:null,&quot;status_lab_jaringan&quot;:&quot;bebas&quot;,&quot;petugas_lab_jaringan&quot;:&quot;Ahmad Syahrir, S.Kom.&quot;,&quot;tgl_lab_jaringan&quot;:&quot;2026-11-15 10:15:00&quot;,&quot;catatan_lab_jaringan&quot;:null,&quot;status_ruang_inventaris&quot;:&quot;bebas&quot;,&quot;petugas_ruang_inventaris&quot;:&quot;Ahmad Dahlan, S.Kom.&quot;,&quot;tgl_ruang_inventaris&quot;:&quot;2026-11-15 11:00:00&quot;,&quot;catatan_ruang_inventaris&quot;:null,&quot;status_final&quot;:&quot;bebas&quot;,&quot;tgl_disahkan_final&quot;:&quot;2026-11-15 11:00:00&quot;,&quot;created_at&quot;:&quot;2026-11-18T00:42:32.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T00:42:32.000000Z&quot;,&quot;active_loans&quot;:[],&quot;loan_count&quot;:0,&quot;user&quot;:{&quot;id&quot;:19,&quot;name&quot;:&quot;Nur Halizah Putri&quot;,&quot;nomor_induk&quot;:&quot;210209500013&quot;,&quot;email&quot;:&quot;210209500013@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:5,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-17T09:24:39.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:54.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:5,&quot;program_studi_id&quot;:1,&quot;angkatan&quot;:2024,&quot;nama_kelas&quot;:&quot;PTIK A 24&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:1,&quot;kode_prodi&quot;:&quot;PTIK&quot;,&quot;nama_prodi&quot;:&quot;Pendidikan Teknik Informatika dan Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}}})'>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                      <span>Lihat Detail</span>
+                    </button>
+
+                    <!-- 2. SAHKAN BEBAS (KHUSUS UNIT PENGELOLA INI) -->
+                    
+                    <!-- 3. TOLAK -->
+                                        <button type="button" class="action-menu-item action-menu-danger" onclick='closeAllActionMenus(); openTolakModal({&quot;id&quot;:2,&quot;kode_pengajuan&quot;:&quot;BBS-2026-038&quot;,&quot;user_id&quot;:19,&quot;keperluan&quot;:&quot;Pemberkasan Yudisium &amp; Wisuda Sarjana Jurusan Pendidikan Teknik Elektro &amp; Informatika&quot;,&quot;tgl_pengajuan&quot;:&quot;2026-11-15 09:00:00&quot;,&quot;status_lab_komputer&quot;:&quot;bebas&quot;,&quot;petugas_lab_komputer&quot;:&quot;Sulaeman, S.T.&quot;,&quot;tgl_lab_komputer&quot;:&quot;2026-11-15 09:30:00&quot;,&quot;catatan_lab_komputer&quot;:null,&quot;status_lab_jaringan&quot;:&quot;bebas&quot;,&quot;petugas_lab_jaringan&quot;:&quot;Ahmad Syahrir, S.Kom.&quot;,&quot;tgl_lab_jaringan&quot;:&quot;2026-11-15 10:15:00&quot;,&quot;catatan_lab_jaringan&quot;:null,&quot;status_ruang_inventaris&quot;:&quot;bebas&quot;,&quot;petugas_ruang_inventaris&quot;:&quot;Ahmad Dahlan, S.Kom.&quot;,&quot;tgl_ruang_inventaris&quot;:&quot;2026-11-15 11:00:00&quot;,&quot;catatan_ruang_inventaris&quot;:null,&quot;status_final&quot;:&quot;bebas&quot;,&quot;tgl_disahkan_final&quot;:&quot;2026-11-15 11:00:00&quot;,&quot;created_at&quot;:&quot;2026-11-18T00:42:32.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T00:42:32.000000Z&quot;,&quot;active_loans&quot;:[],&quot;loan_count&quot;:0,&quot;user&quot;:{&quot;id&quot;:19,&quot;name&quot;:&quot;Nur Halizah Putri&quot;,&quot;nomor_induk&quot;:&quot;210209500013&quot;,&quot;email&quot;:&quot;210209500013@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:5,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-17T09:24:39.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:54.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:5,&quot;program_studi_id&quot;:1,&quot;angkatan&quot;:2024,&quot;nama_kelas&quot;:&quot;PTIK A 24&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:1,&quot;kode_prodi&quot;:&quot;PTIK&quot;,&quot;nama_prodi&quot;:&quot;Pendidikan Teknik Informatika dan Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}}})'>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                      <span>Tolak</span>
+                    </button>
+                                      </div>
+                </div>
+              </td>
+            </tr>
+                      </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========================================================
+       MODAL 1: KARTU BEBAS PEMINJAMAN SARPRAS TUNGGAL (PREVIEW & CETAK)
+       ======================================================== -->
+  <div id="modalCertificate" class="modal-overlay">
+    <div class="modal-dialog">
+      <!-- HEADER -->
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary-navy)" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <h2 style="font-size:12px; font-weight:800; color:var(--primary-navy); ">Kartu Verifikasi Bebas Peminjaman Sarpras Tunggal</h2>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeCertModal()">×</button>
+      </div>
+
+      <!-- BODY (SURAT RESMI BEBAS SARPRAS) -->
+      <div class="modal-body">
+        
+        <div style="border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 18px; background: #FFFFFF;">
+          <!-- KOP SURAT -->
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom: 1.5px solid #0F172A; padding-bottom: 12px; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 12px; font-weight: 900; color: var(--primary-navy); letter-spacing: -0.2px;">KARTU BEBAS PEMINJAMAN SARPRAS TUNGGAL</div>
+              <div style="font-size: 12px; color: #64748B; font-weight: 600;">JURUSAN TEKNIK INFORMATIKA DAN KOMPUTER - FT UNM</div>
+            </div>
+            <div id="certKodeBadge" style="font-size: 11px; font-weight: 800; background: #F1F5F9; color: var(--primary-navy); padding: 4px 10px; border-radius: 4px; border: 1px solid #CBD5E1;">
+              BBS-2026-036
+            </div>
+          </div>
+
+          <!-- GREEN STATUS BANNER -->
+          <div style="background: #F0FDF4; border: 1.2px solid #86EFAC; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px;">
+            <div style="display:flex; align-items:center; gap:6px; font-size: 11px; font-weight: 800; color: #166534;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>BEBAS PEMINJAMAN SELURUH RUANGAN (3/3 DISAHKAN)</span>
+            </div>
+            <div style="font-size: 11.5px; color: #15803D; margin-top: 3px;">
+              Bebas di semua ruangan/laboratorium serta inventaris terdaftar pada lingkungan JTIK.
+            </div>
+          </div>
+
+          <!-- BIODATA MAHASISWA -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 10.5px; padding-bottom: 14px; border-bottom: 1px solid #E2E8F0; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 11.5px; color: #64748B; ">Nama Mahasiswa</div>
+              <div id="certNamaMhs" style="font-weight: 700; color: var(--primary-navy); font-size: 11.5px;">Nayla Azzahra</div>
+              <div style="font-size: 11.5px; color: #64748B; margin-top: 8px;">Program Studi</div>
+              <div id="certProdi" style="font-weight: 600; color: #334155;">Pendidikan Teknik Informatika &amp; Komputer (PTIK A)</div>
+            </div>
+            <div>
+              <div style="font-size: 11.5px; color: #64748B; ">NIM &amp; Angkatan</div>
+              <div id="certNim" style="font-weight: 700; color: var(--primary-navy); font-size: 11.5px;">220209501002 (Angkatan 2022)</div>
+              <div style="font-size: 11.5px; color: #64748B; margin-top: 8px;">Keperluan</div>
+              <div id="certKeperluan" style="font-weight: 600; color: #334155;">Pemberkasan Yudisium &amp; Wisuda Sarjana FT UNM</div>
+            </div>
+          </div>
+
+          <!-- STATUS PENGESAHAN 3 RUANGAN OTORITAS -->
+          <div style="font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 8px; letter-spacing: 0.3px;">
+            STATUS PENGESAHAN 3 RUANGAN OTORITAS (3/3 DISAHKAN)
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <!-- RUANGAN 1 -->
+            <div class="room-cert-card">
+              <div class="room-cert-left">
+                <div class="room-cert-title">1. Bengkel IT</div>
+                <div class="room-cert-sub">Petugas: <span id="certPetugas1">Fahrul, S.Pd., M.T. • 22/06/2026, 09:15 WITA</span></div>
+                <div style="font-size: 11.5px; color: #059669; font-weight: 600;">Tanggungan : 0 Barang</div>
+              </div>
+              <span class="room-cert-badge bebas">Bebas</span>
+            </div>
+
+            <!-- RUANGAN 2 -->
+            <div class="room-cert-card">
+              <div class="room-cert-left">
+                <div class="room-cert-title">2. Laboratorium</div>
+                <div class="room-cert-sub">Petugas: <span id="certPetugas2">Sulaeman, S.T. • 22/06/2026, 10:22 WITA</span></div>
+                <div style="font-size: 11.5px; color: #059669; font-weight: 600;">Tanggungan : 0 Barang</div>
+              </div>
+              <span class="room-cert-badge bebas">Bebas</span>
+            </div>
+
+            <!-- RUANGAN 3 -->
+            <div class="room-cert-card">
+              <div class="room-cert-left">
+                <div class="room-cert-title">3. Administrasi</div>
+                <div class="room-cert-sub">Petugas: <span id="certPetugas3">Ahmad Dahlan, S.Kom. • 22/06/2026, 11:05 WITA</span></div>
+                <div style="font-size: 11.5px; color: #059669; font-weight: 600;">Tanggungan : 0 Barang</div>
+              </div>
+              <span class="room-cert-badge bebas">Bebas</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeCertModal()">Tutup Pratinjau</button>
+        <button type="button" class="btn-orange-download" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh Kartu Bebas (PDF)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: DETAIL PENGAJUAN BEBAS SARPRAS (READ-ONLY)
+       ======================================================== -->
+  <div id="modalDetail" class="modal-overlay">
+    <div class="modal-dialog">
+      <!-- HEADER -->
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-navy)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <h2 style="font-size:12px; font-weight:800; color:var(--primary-navy); letter-spacing:0.3px;">Detail Pengajuan Bebas Pinjaman Mahasiswa</h2>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeDetailModal()">×</button>
+      </div>
+
+      <!-- BODY (MURNI HANYA BACA / TIDAK BISA DI-EDIT ATAU DIAKSIKAN) -->
+      <div class="modal-body">
+        
+        <!-- BIODATA MAHASISWA -->
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px 16px; font-size:11px; line-height:1.6;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div>
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; ">No. Pengajuan</div>
+              <div id="detailKode" style="font-weight:800; color:var(--primary-navy); font-size:12px;">-</div>
+              
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; margin-top:8px;">NIM &amp; Program Studi</div>
+              <div id="detailNimProdi" style="font-weight:600; color:#334155;">-</div>
+
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; margin-top:8px;">Tanggal Pengajuan</div>
+              <div id="detailTglPengajuan" style="font-weight:600; color:#334155;">-</div>
+            </div>
+            <div>
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; ">Nama Lengkap Mahasiswa</div>
+              <div id="detailNamaMhs" style="font-weight:800; color:var(--primary-navy); font-size:12px;">-</div>
+
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; margin-top:8px;">Keperluan</div>
+              <div id="detailKeperluan" style="font-weight:600; color:#334155;">-</div>
+
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; margin-top:8px;">Status Final Sistem</div>
+              <div id="detailStatusFinal" style="font-weight:700;">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATUS VERIFIKASI 3 RUANGAN -->
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:12px 16px;">
+          <div style="font-size: 12px; font-weight:800; color:var(--primary-navy); margin-bottom:8px;">Status Verifikasi 3 Unit Ruangan</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; background:#F8FAFC; border-radius:6px; font-size:11px;">
+              <span style="font-weight:600; color:#334155;">1. Bengkel IT</span>
+              <span id="detailStatusBengkel">-</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; background:#F8FAFC; border-radius:6px; font-size:11px;">
+              <span style="font-weight:600; color:#334155;">2. Laboratorium</span>
+              <span id="detailStatusLabKomputer">-</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; background:#F8FAFC; border-radius:6px; font-size:11px;">
+              <span style="font-weight:600; color:#334155;">3. Administrasi</span>
+              <span id="detailStatusLabJaringan">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TANGGUNGAN PINJAMAN DI RUANGAN INI -->
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size: 11.5px; color:#64748B; font-weight:700; ">Tanggungan Pinjaman di Ruangan Ini</div>
+            <div style="font-size:11px; color:#334155; margin-top:2px;">Otoritas: <strong>Bengkel IT</strong></div>
+          </div>
+          <div>
+            <div id="detailBadgeTanggungan" class="liability-box clean">
+              <span>0 Tanggungan Fisik</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATATAN DARI PENGELOLA (JIKA ADA PENOLAKAN/CATATAN) -->
+        <div id="detailBoxCatatan" style="display:none; background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:12px 16px;">
+          <div style="font-size: 12px; font-weight:800; color:#991B1B; margin-bottom:4px;">Catatan dari Pengelola:</div>
+          <div id="detailTextCatatan" style="font-size:11px; color:#7F1D1D; line-height:1.5;"></div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER: HANYA TOMBOL TUTUP (TIDAK BISA DI-EDIT ATAU DIAKSIKAN) -->
+      <div class="modal-footer" style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-cancel" onclick="closeDetailModal()" style="min-width:100px;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3: FORM TOLAK PENGAJUAN BEBAS PINJAM
+       ======================================================== -->
+  <div id="modalTolak" class="modal-overlay">
+    <div class="modal-dialog">
+      <!-- HEADER -->
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <h2 style="font-size:12px; font-weight:800; color:#DC2626; letter-spacing:0.3px;">Tolak Bebas Pinjaman Mahasiswa</h2>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeTolakModal()">×</button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+        
+        <!-- BIODATA SINGKAT -->
+        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:10px 14px; font-size:10.5px; line-height:1.6;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; ">No. Pengajuan</div>
+              <div id="tolakKode" style="font-weight:700; color:var(--primary-navy);">BBS-2026-037</div>
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; margin-top:4px;">NIM &amp; Prodi</div>
+              <div id="tolakNimProdi" style="font-weight:600; color:#334155;">220209502041 (PTIK B 2022)</div>
+            </div>
+            <div>
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; ">Nama Mahasiswa</div>
+              <div id="tolakNamaMhs" style="font-weight:700; color:var(--primary-navy);">Nurul Fadilah</div>
+              <div style="font-size: 11.5px; color:#64748B; font-weight:700; margin-top:4px;">Keperluan</div>
+              <div id="tolakKeperluan" style="font-weight:600; color:#334155;">Pemberkasan Bebas Sarpras</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TANGGUNGAN STATUS STRIP -->
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size: 11.5px; color:#64748B; font-weight:700; ">Tanggungan Pinjaman Ruangan Ini</div>
+            <div style="font-size: 12px; color:#334155; margin-top:2px;">Otoritas: <strong>Bengkel IT</strong></div>
+          </div>
+          <div>
+            <div id="tolakBadgeTanggungan" class="liability-box clean">
+              <span>0 Tanggungan Fisik</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM TOLAK / ALASAN PENOLAKAN -->
+        <form id="formTolakAction" method="POST" action="">
+          <input type="hidden" name="_token" value="BO6gQSag8s7piORu8jxeH7o7GIDHD5rDTn8297Bp" autocomplete="off">          <div style="margin-bottom:10px;">
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--primary-navy); margin-bottom:6px;">
+              Alasan Penolakan / Catatan Tanggungan yang Belum Selesai: <span style="color:#DC2626;">*</span>
+            </label>
+            <textarea id="inputAlasanTolak" name="alasan_penahanan" rows="3" required placeholder="Tuliskan alasan penolakan pengajuan..." style="width:100%; border:1.2px solid #CBD5E1; border-radius:6px; padding:10px; font-family:'Plus Jakarta Sans', sans-serif; font-size:11px; outline:none; resize:vertical;">Terdapat 1 unit alat sarpras di ruangan ini yang belum dikembalikan atau formulir pengembalian belum divalidasi laboran.</textarea>
+          </div>
+
+          <!-- INFO PENOLAKAN -->
+          <div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:6px; padding:9px 12px; font-size: 12px; color:#991B1B; line-height:1.45;">
+            <strong>Info Penolakan:</strong> Status pengajuan akan diubah menjadi <strong>Ditolak</strong> dan memberitahukan kepada mahasiswa bahwa terdapat tanggungan yang wajib diselesaikan terlebih dahulu.
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+            <button type="button" class="btn-cancel" onclick="closeTolakModal()">Batal</button>
+            <button type="submit" class="btn-orange-download" style="background:#DC2626;" id="btnSubmitTolak">
+              Tolak Pengajuan
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROFIL SAYA (PENGELOLA) -->
+  <div id="modalProfile" class="modal-overlay">
+    <div class="modal-dialog" style="max-width: 520px; background: #FFFFFF; border-radius: 12px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); border: 1px solid #E2E8F0; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header" style="padding: 16px 20px; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08296E" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="font-size: 13.5px; font-weight: 800; color: #08296E;">Profil Akun Pengelola</span>
+        </div>
+        <button type="button" onclick="closeProfileModal()" style="border:none; background:none; font-size:18px; cursor:pointer; color:#64748B;">×</button>
+      </div>
+
+      <form action="pembukaan.htmlprofile/update" method="POST">
+        <input type="hidden" name="_token" value="BO6gQSag8s7piORu8jxeH7o7GIDHD5rDTn8297Bp" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+          <!-- Kartu Identitas Singkat -->
+          <div style="display: flex; align-items: center; gap: 14px; background: #F8FAFC; padding: 12px 14px; border-radius: 8px; border: 1px solid #E2E8F0;">
+            <div class="user-avatar-initial" style="width: 44px; height: 44px; font-size: 16px;">
+              F
+            </div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #0F172A;">Fahrul, S.Pd., M.T.</div>
+              <div style="font-size: 12px; color: #64748B;">Nomor Induk / NIP: <strong>199203032018031003</strong></div>
+              <div style="display: flex; gap: 6px; margin-top: 4px;">
+                <span style="background: #0F172A; color: #FFFFFF; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">Bengkel IT</span>
+                <span style="background: #DCFCE7; color: #15803D; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">Akun Aktif</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div>
+              <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Nama Lengkap &amp; Gelar</label>
+              <input type="text" name="name" value="Fahrul, S.Pd., M.T." required style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+            </div>
+            <div>
+              <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Alamat Email</label>
+              <input type="email" name="email" value="pengelola.bengkel@unm.ac.id" required style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div>
+              <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">NIP / Nomor Induk</label>
+              <input type="text" name="nomor_induk" value="199203032018031003" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #E2E8F0; background: #F8FAFC; border-radius: 6px; outline: none; box-sizing: border-box;">
+            </div>
+            <div>
+              <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Jabatan / Posisi</label>
+              <input type="text" name="jabatan" value="Kepala Unit Bengkel IT" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+            </div>
+          </div>
+
+          <div style="background: #EFF6FF; border: 1px solid #BFDBFE; padding: 10px 12px; border-radius: 6px; font-size: 12px; color: #1E40AF; display: flex; align-items: flex-start; gap: 8px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Akun ini bertindak sebagai <strong>Pengelola Bengkel IT</strong> dengan hak verifikasi peminjaman, pengembalian, dan validasi bebas tanggungan sarpras.</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-top: 1px solid #E2E8F0; background: #F8FAFC;">
+          <button type="button" class="btn-cancel" onclick="closeProfileModal()">Tutup</button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-cancel" onclick="closeProfileModal(); openChangePasswordModal();" style="color: #08296E; border-color: #08296E;">Ganti Sandi</button>
+            <button type="submit" class="btn-cancel" style="background: #08296E; color:#FFFFFF; border-color: #08296E;">Simpan Perubahan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GANTI KATA SANDI -->
+  <div id="modalChangePassword" class="modal-overlay">
+    <div class="modal-dialog" style="max-width: 440px; background: #FFFFFF; border-radius: 12px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); border: 1px solid #E2E8F0; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header" style="padding: 16px 20px; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED7411" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span style="font-size: 13.5px; font-weight: 800; color: #ED7411;">Ganti Kata Sandi</span>
+        </div>
+        <button type="button" onclick="closeChangePasswordModal()" style="border:none; background:none; font-size:18px; cursor:pointer; color:#64748B;">×</button>
+      </div>
+
+      <form action="pembukaan.htmlprofile/password" method="POST">
+        <input type="hidden" name="_token" value="BO6gQSag8s7piORu8jxeH7o7GIDHD5rDTn8297Bp" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Kata Sandi Saat Ini</label>
+            <input type="password" name="current_password" required placeholder="Masukkan kata sandi lama Anda" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+          </div>
+
+          <div>
+            <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Kata Sandi Baru</label>
+            <input type="password" name="password" required minlength="6" placeholder="Minimal 6 karakter" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+          </div>
+
+          <div>
+            <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Konfirmasi Kata Sandi Baru</label>
+            <input type="password" name="password_confirmation" required minlength="6" placeholder="Ketik ulang kata sandi baru" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid #E2E8F0; background: #F8FAFC;">
+          <button type="button" class="btn-cancel" onclick="closeChangePasswordModal()">Batal</button>
+          <button type="submit" class="btn-cancel" style="background: #ED7411; color:#FFFFFF; border-color: #ED7411;">Perbarui Kata Sandi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INFORMASI RUANGAN & CEK STOK SARPRAS -->
+  <div id="modalRoomInfo" class="modal-overlay">
+    <div class="modal-dialog" style="max-width: 720px; background: #FFFFFF; border-radius: 12px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15); border: 1px solid #E2E8F0; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header" style="padding: 16px 20px; border-bottom: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span style="font-size: 13.5px; font-weight: 800; color: #0F172A;">BENGKEL IT — Informasi &amp; Cek Stok</span>
+        </div>
+        <button type="button" onclick="closeRoomInfoModal()" style="border:none; background:none; font-size:18px; cursor:pointer; color:#64748B;">×</button>
+      </div>
+
+      <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+        <!-- Ringkasan Profil Ruangan -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 12px 14px; border-radius: 8px;">
+          <div>
+            <div style="font-size: 11.5px; color: #64748B; font-weight: 700; ">Kode Ruangan</div>
+            <div style="font-size: 11px; font-weight: 700; color: #0F172A; margin-top: 2px;">RNG-BAV-03</div>
+          </div>
+          <div>
+            <div style="font-size: 11.5px; color: #64748B; font-weight: 700; ">Lokasi Gedung</div>
+            <div style="font-size: 11px; font-weight: 700; color: #0F172A; margin-top: 2px;">AE Lantai 2</div>
+          </div>
+          <div>
+            <div style="font-size: 11.5px; color: #64748B; font-weight: 700; ">Penanggung Jawab</div>
+            <div style="font-size: 11px; font-weight: 700; color: #0F172A; margin-top: 2px;">Fahrul, S.Pd., M.T.</div>
+          </div>
+          <div>
+            <div style="font-size: 11.5px; color: #64748B; font-weight: 700; ">Kondisi Unit</div>
+            <div style="font-size: 11px; font-weight: 700; color: #15803D; margin-top: 2px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Siap Operasional</div>
+          </div>
+        </div>
+
+        <!-- Metric Mini Bar -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+          <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 8px 12px;">
+            <div style="font-size: 11.5px; color: #64748B; font-weight: 600;">Total Komoditas Sarpras</div>
+            <div style="font-size: 16px; font-weight: 800; color: #08296E; margin-top: 2px;">6 <span style="font-size: 12px; font-weight: 500; color: #64748B;">Item</span></div>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 8px 12px;">
+            <div style="font-size: 11.5px; color: #64748B; font-weight: 600;">Total Unit Fisik</div>
+            <div style="font-size: 16px; font-weight: 800; color: #0F172A; margin-top: 2px;">165 <span style="font-size: 12px; font-weight: 500; color: #64748B;">Unit</span></div>
+          </div>
+          <div style="background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 6px; padding: 8px 12px;">
+            <div style="font-size: 11.5px; color: #166534; font-weight: 600;">Siap Dipinjam (Ready)</div>
+            <div style="font-size: 16px; font-weight: 800; color: #15803D; margin-top: 2px;">159 <span style="font-size: 12px; font-weight: 500; color: #166534;">Unit</span></div>
+          </div>
+        </div>
+
+        <!-- Tabel Cek Stok Sarpras -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div style="font-size: 11px; font-weight: 700; color: #0F172A;">Daftar Stok &amp; Inventaris Ruangan</div>
+            <input type="text" id="stokSearchInput" onkeyup="filterStokTable()" placeholder="Cari nama alat / kode..." style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; padding: 4px 10px; border: 1px solid #CBD5E1; border-radius: 5px; width: 180px; outline: none;">
+          </div>
+
+          <div style="border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; background: #FFFFFF;">
+            <table id="stokTable" style="width: 100%; border-collapse: collapse; font-size: 10.5px; text-align: left;">
+              <thead>
+                <tr style="background: #F8FAFC; border-bottom: 1.2px solid var(--border-color); color: #475569; font-weight: 800; font-size: 11.5px;">
+                  <th style="padding: 10px 12px; width: 110px;">Kode Aset</th>
+                  <th style="padding: 10px 12px;">Nama Sarpras</th>
+                  <th style="padding: 10px 12px; width: 160px;">Lokasi Penyimpanan</th>
+                  <th style="padding: 10px 12px; text-align: center; width: 110px;">Stok (Total/Ready)</th>
+                  <th style="padding: 10px 12px; text-align: center; width: 85px;">Kondisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                                <tr style="border-bottom: 1px solid #F1F5F9;">
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <span class="badge-asset-code">ARD-UNO-01</span>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="asset-name-title">Arduino UNO</div>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="rack-label-tag">Lokasi Rak:</div>
+                    <div class="rack-location-title">RAK-BKL-02</div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <div class="stock-stack">
+                      <span class="stock-box-total">Jumlah: 20</span>
+                      <span class="stock-box-ready">Ready: 16</span>
+                    </div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                                          <span class="condition-badge condition-baik">Baik</span>
+                                      </td>
+                </tr>
+                                <tr style="border-bottom: 1px solid #F1F5F9;">
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <span class="badge-asset-code">RST-KIT-01</span>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="asset-name-title">Resistor</div>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="rack-label-tag">Lokasi Rak:</div>
+                    <div class="rack-location-title">RAK-BKL-01</div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <div class="stock-stack">
+                      <span class="stock-box-total">Jumlah: 50</span>
+                      <span class="stock-box-ready">Ready: 48</span>
+                    </div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                                          <span class="condition-badge condition-baik">Baik</span>
+                                      </td>
+                </tr>
+                                <tr style="border-bottom: 1px solid #F1F5F9;">
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <span class="badge-asset-code">SNS-LDR-01</span>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="asset-name-title">Sensor LDR</div>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="rack-label-tag">Lokasi Rak:</div>
+                    <div class="rack-location-title">RAK-BKL-01</div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <div class="stock-stack">
+                      <span class="stock-box-total">Jumlah: 30</span>
+                      <span class="stock-box-ready">Ready: 30</span>
+                    </div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                                          <span class="condition-badge condition-baik">Baik</span>
+                                      </td>
+                </tr>
+                                <tr style="border-bottom: 1px solid #F1F5F9;">
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <span class="badge-asset-code">SLD-ADJ-01</span>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="asset-name-title">Solder</div>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="rack-label-tag">Lokasi Rak:</div>
+                    <div class="rack-location-title">RAK-BKL-03</div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <div class="stock-stack">
+                      <span class="stock-box-total">Jumlah: 15</span>
+                      <span class="stock-box-ready">Ready: 15</span>
+                    </div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                                          <span class="condition-badge condition-baik">Baik</span>
+                                      </td>
+                </tr>
+                                <tr style="border-bottom: 1px solid #F1F5F9;">
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <span class="badge-asset-code">MLT-DGT-01</span>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="asset-name-title">Multimeter</div>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="rack-label-tag">Lokasi Rak:</div>
+                    <div class="rack-location-title">RAK-BKL-03</div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <div class="stock-stack">
+                      <span class="stock-box-total">Jumlah: 10</span>
+                      <span class="stock-box-ready">Ready: 10</span>
+                    </div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                                          <span class="condition-badge condition-baik">Baik</span>
+                                      </td>
+                </tr>
+                                <tr style="border-bottom: 1px solid #F1F5F9;">
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <span class="badge-asset-code">TRN-KIT-01</span>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="asset-name-title">Transistor</div>
+                  </td>
+                  <td style="padding: 10px 12px;">
+                    <div class="rack-label-tag">Lokasi Rak:</div>
+                    <div class="rack-location-title">RAK-BKL-01</div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                    <div class="stock-stack">
+                      <span class="stock-box-total">Jumlah: 40</span>
+                      <span class="stock-box-ready">Ready: 40</span>
+                    </div>
+                  </td>
+                  <td style="padding: 10px 12px; text-align: center;">
+                                          <span class="condition-badge condition-baik">Baik</span>
+                                      </td>
+                </tr>
+                              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid #E2E8F0; background: #F8FAFC;">
+        <button type="button" class="btn-cancel" onclick="closeRoomInfoModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 3-Dots Action Dropdown Menu
+    function toggleActionMenu(event, btn) {
+      event.stopPropagation();
+      const wrap = btn.closest('.action-dropdown-wrap');
+      const menu = wrap.querySelector('.action-dropdown-menu');
+      const isOpen = menu.classList.contains('show');
+      closeAllActionMenus();
+      if (!isOpen) {
+        btn.classList.add('active');
+        const rect = btn.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom;
+        if (spaceBelow < 190) {
+          menu.classList.add('drop-up');
+        } else {
+          menu.classList.remove('drop-up');
+        }
+        menu.classList.add('show');
+      }
+    }
+
+    function closeAllActionMenus() {
+      document.querySelectorAll('.action-dropdown-menu.show').forEach(m => m.classList.remove('show'));
+      document.querySelectorAll('.btn-action-dots.active').forEach(b => b.classList.remove('active'));
+    }
+
+    function openCertificateModal(item) {
+      document.getElementById('certKodeBadge').innerText = item.kode_pengajuan || 'BBS-2026-036';
+      document.getElementById('certNamaMhs').innerText = item.user ? item.user.name : 'Mahasiswa';
+      document.getElementById('certNim').innerText = (item.user ? item.user.nomor_induk : '220209501002') + ' (Angkatan 2022)';
+      document.getElementById('certProdi').innerText = item.user ? item.user.jurusan : 'Pendidikan Teknik Informatika & Komputer (PTIK)';
+      document.getElementById('certKeperluan').innerText = item.keperluan || 'Pemberkasan Yudisium & Wisuda Sarjana FT UNM';
+
+      if (item.petugas_lab_komputer) {
+        document.getElementById('certPetugas1').innerText = item.petugas_lab_komputer + ' • Disahkan';
+      }
+
+      document.getElementById('modalCertificate').classList.add('active');
+    }
+
+    function closeCertModal() {
+      document.getElementById('modalCertificate').classList.remove('active');
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'bebas') {
+        return '<span class="room-cert-badge bebas">Bebas</span>';
+      } else if (status === 'tertahan') {
+        return '<span class="room-cert-badge tertahan">Ditolak</span>';
+      } else {
+        return '<span class="room-cert-badge belum_cek">◷ MENUNGGU</span>';
+      }
+    }
+
+    // Modal 1: Detail Pengajuan (HANYA BACA)
+    function openDetailModal(item) {
+      document.getElementById('detailKode').innerText = item.kode_pengajuan || '-';
+      document.getElementById('detailNamaMhs').innerText = item.user ? item.user.name : 'Mahasiswa';
+      document.getElementById('detailNimProdi').innerText = (item.user ? item.user.nomor_induk : '-') + ' (' + (item.user ? item.user.jurusan : '-') + ')';
+      document.getElementById('detailKeperluan').innerText = item.keperluan || 'Pemberkasan Bebas Sarpras';
+      document.getElementById('detailTglPengajuan').innerText = item.tgl_pengajuan ? new Date(item.tgl_pengajuan).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) : '-';
+
+      const finalStatusEl = document.getElementById('detailStatusFinal');
+      if (item.status_final === 'bebas') {
+        finalStatusEl.innerHTML = '<span class="room-cert-badge bebas">LENGKAP &amp; BEBAS SEMUA LAB</span>';
+      } else if (item.status_final === 'tertahan') {
+        finalStatusEl.innerHTML = '<span class="room-cert-badge tertahan">DITOLAK (ADA TANGGUNGAN)</span>';
+      } else {
+        finalStatusEl.innerHTML = '<span class="room-cert-badge belum_cek">PROSES VERIFIKASI</span>';
+      }
+
+      document.getElementById('detailStatusLabKomputer').innerHTML = getStatusBadgeHtml(item.status_lab_komputer);
+      document.getElementById('detailStatusLabJaringan').innerHTML = getStatusBadgeHtml(item.status_lab_jaringan);
+      document.getElementById('detailStatusBengkel').innerHTML = getStatusBadgeHtml(item.status_ruang_inventaris);
+
+      const badgeTanggungan = document.getElementById('detailBadgeTanggungan');
+      if (item.status_lab_komputer === 'tertahan') {
+        badgeTanggungan.className = 'liability-box held';
+        badgeTanggungan.innerHTML = '<span>1 Pinjaman Aktif</span><span style="font-size: 11.5px;opacity:0.9;">(Status: Ditolak)</span>';
+      } else if ((item.loan_count || 0) > 0) {
+        badgeTanggungan.className = 'liability-box waiting';
+        badgeTanggungan.innerHTML = '<span>' + item.loan_count + ' Pinjaman Aktif</span><span style="font-size: 11.5px;opacity:0.9;">(Status: Menunggu)</span>';
+      } else {
+        badgeTanggungan.className = 'liability-box clean';
+        badgeTanggungan.innerHTML = '<span>0 Tanggungan Fisik</span>';
+      }
+
+      const boxCatatan = document.getElementById('detailBoxCatatan');
+      if (item.catatan_lab_komputer) {
+        boxCatatan.style.display = 'block';
+        document.getElementById('detailTextCatatan').innerText = item.catatan_lab_komputer;
+      } else {
+        boxCatatan.style.display = 'none';
+      }
+
+      document.getElementById('modalDetail').classList.add('active');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('modalDetail').classList.remove('active');
+    }
+
+    // Modal 2: Tolak Pengajuan
+    function openTolakModal(item) {
+      document.getElementById('tolakKode').innerText = item.kode_pengajuan;
+      document.getElementById('tolakNamaMhs').innerText = item.user ? item.user.name : 'Mahasiswa';
+      document.getElementById('tolakNimProdi').innerText = (item.user ? item.user.nomor_induk : '-') + ' (' + (item.user ? item.user.jurusan : '-') + ')';
+      document.getElementById('tolakKeperluan').innerText = item.keperluan || 'Pemberkasan Bebas Sarpras';
+
+      // Status Tanggungan
+      const badgeTanggungan = document.getElementById('tolakBadgeTanggungan');
+      if (item.status_lab_komputer === 'tertahan') {
+        badgeTanggungan.className = 'liability-box held';
+        badgeTanggungan.innerHTML = '<span>1 Pinjaman Aktif</span><span style="font-size: 11.5px;opacity:0.9;">(Status: Ditolak)</span>';
+      } else if ((item.loan_count || 0) > 0) {
+        badgeTanggungan.className = 'liability-box waiting';
+        badgeTanggungan.innerHTML = '<span>' + item.loan_count + ' Pinjaman Aktif</span><span style="font-size: 11.5px;opacity:0.9;">(Status: Menunggu)</span>';
+      } else {
+        badgeTanggungan.className = 'liability-box clean';
+        badgeTanggungan.innerHTML = '<span>0 Tanggungan Fisik</span>';
+      }
+
+      if (item.catatan_lab_komputer) {
+        document.getElementById('inputAlasanTolak').value = item.catatan_lab_komputer;
+      } else {
+        document.getElementById('inputAlasanTolak').value = 'Terdapat 1 unit alat sarpras di ruangan ini yang belum dikembalikan atau formulir pengembalian belum divalidasi laboran.';
+      }
+
+      document.getElementById('formTolakAction').action = '/pengelola/bebas-pinjam/' + item.id + '/tahan';
+      document.getElementById('btnSubmitTolak').innerText = item.status_lab_komputer === 'tertahan' ? 'Perbarui Alasan Penolakan' : 'Tolak Pengajuan';
+
+      document.getElementById('modalTolak').classList.add('active');
+    }
+
+    function closeTolakModal() {
+      document.getElementById('modalTolak').classList.remove('active');
+    }
+
+    // Pengelola Dropdown & Profile Actions
+    function togglePengelolaDropdown(e) {
+      if (e) e.stopPropagation();
+      const dropdown = document.getElementById('pengelolaDropdown');
+      if (dropdown) {
+        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+      }
+    }
+
+    function openProfileModal() {
+      const dropdown = document.getElementById('pengelolaDropdown');
+      if (dropdown) dropdown.style.display = 'none';
+      document.getElementById('modalProfile').classList.add('active');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('modalProfile').classList.remove('active');
+    }
+
+    function openChangePasswordModal() {
+      const dropdown = document.getElementById('pengelolaDropdown');
+      if (dropdown) dropdown.style.display = 'none';
+      document.getElementById('modalChangePassword').classList.add('active');
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById('modalChangePassword').classList.remove('active');
+    }
+
+    function openRoomInfoModal() {
+      const dropdown = document.getElementById('pengelolaDropdown');
+      if (dropdown) dropdown.style.display = 'none';
+      document.getElementById('modalRoomInfo').classList.add('active');
+    }
+
+    function closeRoomInfoModal() {
+      document.getElementById('modalRoomInfo').classList.remove('active');
+    }
+
+    function filterStokTable() {
+      const input = document.getElementById('stokSearchInput');
+      const filter = (input ? input.value : '').toLowerCase();
+      const table = document.getElementById('stokTable');
+      if (!table) return;
+      const trs = table.getElementsByTagName('tr');
+      for (let i = 1; i < trs.length; i++) {
+        const text = trs[i].textContent || trs[i].innerText;
+        trs[i].style.display = text.toLowerCase().indexOf(filter) > -1 ? '' : 'none';
+      }
+    }
+
+    // Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeCertModal();
+        closeDetailModal();
+        closeTolakModal();
+        closeProfileModal();
+        closeChangePasswordModal();
+        closeRoomInfoModal();
+        closeAllActionMenus();
+        const dropdown = document.getElementById('pengelolaDropdown');
+        if (dropdown) dropdown.style.display = 'none';
+      }
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.action-dropdown-wrap')) {
+        closeAllActionMenus();
+      }
+      const dropdown = document.getElementById('pengelolaDropdown');
+      const btn = document.getElementById('pengelolaBtn');
+      if (dropdown && btn && !btn.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+  </script>
+
+
+  <style>
+  /* Sticky sidebar (overflow-x: clip menjaga sticky tetap aktif) */
+  .app-body, .portal-layout {
+    overflow-x: clip !important;
+  }
+  .sidebar {
+    position: sticky !important;
+    top: 0;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+    align-self: start;
+  }
+  .sidebar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 4px;
+  }
+  .workspace, .main-workspace {
+    min-height: 100vh;
+  }
+
+  /* Row hover lembut pada seluruh tabel data */
+  table tbody tr td {
+    transition: background-color 0.12s ease;
+  }
+  table tbody tr:hover td {
+    background-color: #F8FAFC;
+  }
+
+  /* Transisi halus saat flash alert auto-dismiss */
+  .alert-banner, .alert-success-banner, .alert-danger-banner {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .alert-dismissing {
+    opacity: 0 !important;
+    transform: translateY(-4px);
+    pointer-events: none;
+  }
+
+  /* Toast Notifikasi Formal (Non-AI: datar, crisp, tema UNM) */
+  .sisapras-toast-stack {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 12000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 380px;
+    width: calc(100vw - 32px);
+    pointer-events: none;
+  }
+  .sisapras-toast {
+    pointer-events: auto;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #0F172A;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .sisapras-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .sisapras-toast.toast-success { border-color: #BBF7D0; }
+  .sisapras-toast.toast-error { border-color: #FECACA; }
+  .sisapras-toast.toast-warning { border-color: #FED7AA; }
+  .sisapras-toast-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: inline-flex;
+  }
+  .sisapras-toast-body {
+    flex: 1;
+    font-weight: 500;
+  }
+  .sisapras-toast-close {
+    background: none;
+    border: none;
+    color: #64748B;
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+  }
+  .sisapras-toast-close:hover {
+    color: #0F172A;
+  }
+
+  /* Modal Konfirmasi Formal (Selaras modal UNM) */
+  .sisapras-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.50);
+    z-index: 12500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .sisapras-confirm-overlay.open {
+    display: flex;
+  }
+  .sisapras-confirm-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .sisapras-confirm-head {
+    padding: 16px 20px 12px 20px;
+    border-bottom: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sisapras-confirm-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+  }
+  .sisapras-confirm-msg {
+    padding: 14px 20px 18px 20px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+  }
+  .sisapras-confirm-foot {
+    padding: 12px 20px;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .sisapras-confirm-cancel {
+    background: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sisapras-confirm-cancel:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+  }
+  .sisapras-confirm-ok {
+    background: #08296E;
+    color: #FFFFFF;
+    border: 1px solid #08296E;
+    border-radius: 7px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sisapras-confirm-ok:hover {
+    background: #061E52;
+  }
+  .sisapras-confirm-ok.danger {
+    background: #DC2626;
+    border-color: #DC2626;
+  }
+  .sisapras-confirm-ok.danger:hover {
+    background: #B91C1C;
+  }
+</style>
+
+<div id="sisaprasToastStack" class="sisapras-toast-stack" aria-live="polite"></div>
+
+<div id="sisaprasConfirmModal" class="sisapras-confirm-overlay" role="dialog" aria-modal="true">
+  <div class="sisapras-confirm-box">
+    <div class="sisapras-confirm-head">
+      <h3 id="sisaprasConfirmTitle" class="sisapras-confirm-title">Konfirmasi Tindakan</h3>
+      <button type="button" class="sisapras-toast-close" onclick="closeConfirmDialog()" aria-label="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p id="sisaprasConfirmMsg" class="sisapras-confirm-msg"></p>
+    <div class="sisapras-confirm-foot">
+      <button type="button" class="sisapras-confirm-cancel" onclick="closeConfirmDialog()">Batal</button>
+      <button type="button" id="sisaprasConfirmOkBtn" class="sisapras-confirm-ok">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    let pendingConfirmAction = null;
+
+    window.showSystemToast = function(message, type) {
+      type = type || 'info';
+      const stack = document.getElementById('sisaprasToastStack');
+      if (!stack) return;
+
+      const iconMap = {
+        success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+        error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        warning: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ED7411" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08296E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = 'sisapras-toast toast-' + type;
+      toast.innerHTML =
+        '<span class="sisapras-toast-icon">' + (iconMap[type] || iconMap.info) + '</span>' +
+        '<span class="sisapras-toast-body"></span>' +
+        '<button type="button" class="sisapras-toast-close" aria-label="Tutup">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+        '</button>';
+      toast.querySelector('.sisapras-toast-body').textContent = message;
+
+      const removeToast = function() {
+        toast.classList.remove('visible');
+        setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 200);
+      };
+      toast.querySelector('.sisapras-toast-close').addEventListener('click', removeToast);
+
+      stack.appendChild(toast);
+      requestAnimationFrame(function() { toast.classList.add('visible'); });
+      setTimeout(removeToast, 4500);
+    };
+
+    window.openConfirmDialog = function(opts) {
+      const overlay = document.getElementById('sisaprasConfirmModal');
+      const titleEl = document.getElementById('sisaprasConfirmTitle');
+      const msgEl = document.getElementById('sisaprasConfirmMsg');
+      const okBtn = document.getElementById('sisaprasConfirmOkBtn');
+      if (!overlay) return;
+
+      titleEl.textContent = (opts && opts.title) ? opts.title : 'Konfirmasi Tindakan';
+      msgEl.textContent = (opts && opts.message) ? opts.message : 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+      okBtn.textContent = (opts && opts.confirmText) ? opts.confirmText : 'Ya, Lanjutkan';
+      okBtn.className = 'sisapras-confirm-ok' + (opts && opts.danger ? ' danger' : '');
+
+      pendingConfirmAction = (opts && typeof opts.onConfirm === 'function') ? opts.onConfirm : null;
+      overlay.classList.add('open');
+    };
+
+    window.closeConfirmDialog = function() {
+      const overlay = document.getElementById('sisaprasConfirmModal');
+      if (overlay) overlay.classList.remove('open');
+      pendingConfirmAction = null;
+    };
+
+    window.confirmFormSubmit = function(event, form, title, message, confirmText, isDanger) {
+      if (form.dataset.confirmed === '1') {
+        form.dataset.confirmed = '';
+        return true;
+      }
+      if (event) event.preventDefault();
+      window.openConfirmDialog({
+        title: title || 'Konfirmasi Tindakan',
+        message: message || 'Apakah Anda yakin ingin melanjutkan?',
+        confirmText: confirmText || 'Ya, Lanjutkan',
+        danger: isDanger !== false,
+        onConfirm: function() {
+          form.dataset.confirmed = '1';
+          form.submit();
+        }
+      });
+      return false;
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const okBtn = document.getElementById('sisaprasConfirmOkBtn');
+      const overlay = document.getElementById('sisaprasConfirmModal');
+
+      if (okBtn) {
+        okBtn.addEventListener('click', function() {
+          const action = pendingConfirmAction;
+          window.closeConfirmDialog();
+          if (action) action();
+        });
+      }
+      if (overlay) {
+        overlay.addEventListener('click', function(e) {
+          if (e.target === overlay) window.closeConfirmDialog();
+        });
+      }
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) {
+          window.closeConfirmDialog();
+        }
+      });
+
+      // Auto-dismiss flash alerts setelah 5 detik (kecuali validasi list panjang)
+      document.querySelectorAll('.alert-banner, .alert-success-banner, .alert-danger-banner').forEach(function(el) {
+        if (el.querySelector('ul')) return; // Biarkan daftar error validasi tetap terbaca
+        setTimeout(function() {
+          if (!el || !el.parentNode) return;
+          el.classList.add('alert-dismissing');
+          setTimeout(function() {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 260);
+        }, 5000);
+      });
+    });
+  })();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Handle static form submissions gracefully on Cloudflare Pages
+  document.querySelectorAll('form').forEach(function (form) {
+    var action = form.getAttribute('action') || '';
+    var method = (form.getAttribute('method') || 'GET').toUpperCase();
+
+    if (action.indexOf('login') !== -1 && method === 'POST') {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var idInput = form.querySelector('input[name="nomor_induk"]');
+        var val = idInput ? idInput.value.trim() : '';
+        if (val.indexOf('1985') === 0) {
+          window.location.href = 'admin-dashboard.html';
+        } else if (val.indexOf('199') === 0 || val.indexOf('197') === 0) {
+          window.location.href = 'pengelola-dashboard.html';
+        } else {
+          window.location.href = 'mahasiswa-dashboard.html';
+        }
+      });
+    } else if (action.indexOf('logout') !== -1 || (form.innerText && form.innerText.toLowerCase().indexOf('keluar') !== -1)) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'login.html';
+      });
+    } else if (action.indexOf('mahasiswa-peminjaman-alat.html') !== -1 && method === 'GET') {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var qInput = form.querySelector('input[name="q"]');
+        var q = qInput ? qInput.value.trim().toLowerCase() : '';
+        document.querySelectorAll('.item-card').forEach(function (card) {
+          var text = (card.innerText || '').toLowerCase();
+          card.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
+        });
+      });
+    } else if (method === 'POST' || method === 'PUT' || method === 'DELETE') {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Mode Mockup Statis: Perubahan tidak disimpan ke server database.');
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

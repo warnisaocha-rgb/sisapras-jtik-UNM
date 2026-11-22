@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI-SAPRAS JTIK - Universitas Negeri Makassar</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-navy: #092552;       /* Warna Navy judul persis gambar */
+            --brand-orange: #ea580c;     /* Warna Oranye sub-judul & badge BLU */
+            --brand-navy-dark: #061836;
+            --brand-blue-sub: #0284c7;   /* Warna Biru Universitas Negeri Makassar */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #07152b;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 1. TOP NAVBAR PERSIS GAMBAR REFERENSI PENGGUNA */
+        .top-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+
+        .nav-logo-unm {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-logo-blu {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-text-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.15;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-main-navy {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--brand-navy);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-main-orange {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--brand-orange);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-sub-name {
+            font-size: 13.5px;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 2px;
+            letter-spacing: 0.1px;
+        }
+
+        /* 2. HERO SECTION PERSIS SIAKAD UNM TEMA NAVY */
+        .hero-section {
+            flex: 1;
+            background: linear-gradient(135deg, #071936 0%, #0d2855 50%, #133a78 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 40px 48px;
+        }
+
+        /* Lapisan Foto Asli Ruang Lab/Kelas JTIK (Semi transparan, dominan di kiri & pudar ke kanan) */
+        .hero-photo-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70%;
+            height: 100%;
+            background-image: url('images/bg-ruang-kelas.png');
+            background-size: cover;
+            background-position: center left;
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 1;
+            -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.2) 75%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.2) 75%, rgba(0,0,0,0) 100%);
+        }
+
+        /* Lingkaran abstrak dekoratif khas SIAKAD UNM */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -5%;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 116, 144, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -15%;
+            right: 25%;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* SISI KIRI: Banner SIAKAD UNM */
+        .hero-left {
+            color: #ffffff;
+            max-width: 620px;
+        }
+
+        .welcome-pill {
+            display: inline-block;
+            background: #ffffff;
+            color: var(--brand-navy);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-headline {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .hero-description {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+        }
+
+        .benefit-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .benefit-badge {
+            background: #ffffff;
+            color: var(--brand-navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .check-circle {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--brand-orange);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        /* SISI KANAN: KARTU FORM LOGIN BERSIH */
+        .hero-right {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .siakad-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        /* Header Kartu dengan Warna Persis Gambar Pengguna */
+        .card-brand-header {
+            margin-bottom: 24px;
+        }
+
+        .card-title-navy {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: var(--brand-navy);
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle-muted {
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .label-main {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .label-hint {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 13.5px;
+            font-family: inherit;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.15s ease;
+            color: #0f172a;
+            background: #ffffff;
+        }
+
+        .form-input:focus {
+            border-color: var(--brand-navy);
+            box-shadow: 0 0 0 3px rgba(9, 37, 82, 0.12);
+        }
+
+        /* Sembunyikan ikon mata bawaan browser Edge / IE agar tidak bertumpuk */
+        input::-ms-reveal,
+        input::-ms-clear {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .password-wrap .form-input {
+            padding-right: 44px;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+            transition: color 0.15s ease;
+            z-index: 2;
+        }
+
+        .toggle-btn:hover {
+            color: var(--brand-navy);
+        }
+
+        .toggle-btn svg {
+            stroke: currentColor;
+            display: block;
+        }
+
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin: 12px 0 20px 0;
+        }
+
+        .options-row label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .options-row a {
+            color: var(--brand-navy);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 700;
+        }
+
+        .btn-submit-main {
+            width: 100%;
+            background: var(--brand-navy);
+            color: #ffffff;
+            padding: 13px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 6px -1px rgba(9, 37, 82, 0.2);
+        }
+
+        .btn-submit-main:hover {
+            background: var(--brand-navy-dark);
+            transform: translateY(-1px);
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        /* Modal Bantuan Sandi */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            padding: 24px;
+            text-align: left;
+        }
+
+        .modal-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .modal-title-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--brand-navy);
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .maba-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 12px 0 16px 0;
+        }
+
+        .maba-btn {
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 9px;
+            background: #fff7ed;
+            color: var(--brand-orange);
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .maba-btn:hover {
+            background: #ffedd5;
+        }
+
+        @media (max-width: 1000px) {
+            .top-navbar {
+                padding: 12px 20px;
+            }
+            .hero-section {
+                padding: 40px 20px;
+            }
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-left {
+                text-align: center;
+                max-width: 100%;
+            }
+            .hero-headline {
+                font-size: 34px;
+            }
+            .benefit-badges {
+                justify-content: center;
+            }
+            .hero-right {
+                justify-content: center;
+            }
+        }
+    </style>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'pembukaan.html_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+</head>
+<body>
+
+    <!-- 1. TOP NAVBAR PERSIS GAMBAR REFERENSI PENGGUNA -->
+    <header class="top-navbar">
+        <a href="/" class="nav-brand">
+            <img src="images/logo-unm-resmi-siakad.png" alt="Logo UNM Resmi" class="nav-logo-unm">
+            <img src="images/logo-blu-speed.png" alt="Logo BLU Speed" class="nav-logo-blu">
+            <div class="brand-text-col">
+                <div class="brand-title-row">
+                    <span class="brand-main-navy">SI-SAPRAS</span>
+                    <span class="brand-main-orange">JTIK</span>
+                </div>
+                <span class="brand-sub-name">Universitas Negeri Makassar</span>
+            </div>
+        </a>
+    </header>
+
+    <!-- 2. HERO SECTION PERSIS SIAKAD UNM TEMA NAVY -->
+    <main class="hero-section">
+        <!-- Foto Asli Ruang Lab/Kelas JTIK Semi-Transparan (Dominan Kiri, Pudar ke Kanan) -->
+        <div class="hero-photo-layer"></div>
+
+        <div class="hero-container">
+            
+            <!-- SISI KIRI: Banner SIAKAD UNM -->
+            <div class="hero-left">
+                <div class="welcome-pill">
+                    Selamat Datang di SI-SAPRAS JTIK
+                </div>
+
+                <h1 class="hero-headline">
+                    Semua urusan sarpras,<br>dalam satu pintu.
+                </h1>
+
+                <p class="hero-description">
+                    Peminjaman alat laboratorium dan bengkel, pemantauan ketersediaan inventaris praktikum, hingga pengurusan surat bebas sarpras — terhubung dalam Sistem Informasi Sarana & Prasarana Terintegrasi Jurusan Teknik Informatika dan Komputer FT UNM.
+                </p>
+
+                <div class="benefit-badges">
+                    <div class="benefit-badge">
+                        <span class="check-circle">✓</span>
+                        <span>Inventaris Lab & Ruangan</span>
+                    </div>
+                    <div class="benefit-badge">
+                        <span class="check-circle">✓</span>
+                        <span>Monitoring Real-time</span>
+                    </div>
+                    <div class="benefit-badge">
+                        <span class="check-circle">✓</span>
+                        <span>Bebas Sarpras Digital</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SISI KANAN: Form Bersih Sesuai Desain Figma Kita -->
+            <div class="hero-right">
+                <div class="siakad-card">
+                    
+                    <!-- Header Kartu: Masuk Akun Anda -->
+                    <div class="card-brand-header">
+                        <h2 class="card-title-navy">Masuk ke Akun Anda</h2>
+                        <p class="card-subtitle-muted">Silakan masukkan NIM / NIP dan kata sandi Anda</p>
+                    </div>
+
+                    
+                    <form action="login.html" method="POST">
+                        <input type="hidden" name="_token" value="JvnwOcJRJWvJTIscwzGaMF7nw4TkRxB4bI5YI6gZ" autocomplete="off">
+                        <!-- Nomor Induk -->
+                        <div class="form-group">
+                            <div class="label-row">
+                                <span class="label-main">Nomor Induk (NIM / NIP):</span>
+                                <span class="label-hint">NIM Mahasiswa atau NIP Pegawai</span>
+                            </div>
+                            <input 
+                                type="text" 
+                                name="nomor_induk" 
+                                id="nomor_induk" 
+                                class="form-input" 
+                                placeholder="Contoh: NIM / NIP Pengguna..." 
+                                value="" 
+                                required 
+                                autofocus
+                            >
+                        </div>
+
+                        <!-- Kata Sandi -->
+                        <div class="form-group">
+                            <div class="label-row">
+                                <span class="label-main">Kata Sandi:</span>
+                                <span class="label-hint">Password akun Anda</span>
+                            </div>
+                            <div class="password-wrap">
+                                <input 
+                                    type="password" 
+                                    name="password" 
+                                    id="password" 
+                                    class="form-input" 
+                                    placeholder="Masukkan kata sandi..." 
+                                    required
+                                >
+                                <button type="button" class="toggle-btn" onclick="togglePass()" title="Tampilkan / Sembunyikan Kata Sandi">
+                                    <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <svg id="eyeClosedIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Ingat & Lupa Sandi -->
+                        <div class="options-row">
+                            <label>
+                                <input type="checkbox" name="remember" >
+                                Ingat saya di perangkat ini
+                            </label>
+                            <a href="javascript:void(0)" onclick="openModal()">Lupa sandi?</a>
+                        </div>
+
+                        <!-- Tombol Masuk Utama -->
+                        <button type="submit" class="btn-submit-main" style="margin-bottom: 4px;">
+                            Masuk ke Portal Sarpras
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL BANTUAN SANDI MAHASISWA -->
+    <div id="modalLupa" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header-row">
+                <span class="modal-title-text">Bantuan &amp; Pemulihan Kata Sandi</span>
+                <button type="button" class="modal-close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <p style="font-size: 12px; color: #334155; line-height: 1.5; margin-bottom: 8px;">
+                <b>Rumus Sandi Awal Mahasiswa (Maba[Angkatan]ft):</b><br>
+                Klik angkatan Anda untuk mengisi kata sandi secara otomatis:
+            </p>
+
+            <div class="maba-grid">
+                <button type="button" class="maba-btn" onclick="isiSandi('Maba25ft')">Maba25ft (2025)</button>
+                <button type="button" class="maba-btn" onclick="isiSandi('Maba24ft')">Maba24ft (2024)</button>
+                <button type="button" class="maba-btn" onclick="isiSandi('Maba23ft')">Maba23ft (2023)</button>
+                <button type="button" class="maba-btn" onclick="isiSandi('Maba22ft')">Maba22ft (2022)</button>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 12px 0;">
+
+            <p style="font-size: 11.5px; color: #64748b; margin-bottom: 8px;">
+                Atau cari akun untuk reset via Email resmi kampus (@mhs.unm.ac.id):
+            </p>
+            <input type="text" class="form-input" placeholder="Cari berdasarkan NIM..." style="margin-bottom: 12px;">
+            <button type="button" class="btn-submit-main" style="padding: 10px;" onclick="closeModal(); showSystemToast('Tautan pemulihan kata sandi telah dikirim ke email kampus Anda.', 'success')">
+                Kirim Tautan Reset ke Email
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function togglePass() {
+            const pass = document.getElementById('password');
+            const eyeOpen = document.getElementById('eyeOpenIcon');
+            const eyeClosed = document.getElementById('eyeClosedIcon');
+
+            if (pass.type === 'password') {
+                pass.type = 'text';
+                eyeOpen.style.display = 'none';
+                eyeClosed.style.display = 'block';
+            } else {
+                pass.type = 'password';
+                eyeOpen.style.display = 'block';
+                eyeClosed.style.display = 'none';
+            }
+        }
+
+        function openModal() {
+            document.getElementById('modalLupa').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modalLupa').style.display = 'none';
+        }
+
+        function isiSandi(val) {
+            document.getElementById('password').value = val;
+            closeModal();
+        }
+    </script>
+
+
+  <style>
+  /* Sticky sidebar (overflow-x: clip menjaga sticky tetap aktif) */
+  .app-body, .portal-layout {
+    overflow-x: clip !important;
+  }
+  .sidebar {
+    position: sticky !important;
+    top: 0;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+    align-self: start;
+  }
+  .sidebar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 4px;
+  }
+  .workspace, .main-workspace {
+    min-height: 100vh;
+  }
+
+  /* Row hover lembut pada seluruh tabel data */
+  table tbody tr td {
+    transition: background-color 0.12s ease;
+  }
+  table tbody tr:hover td {
+    background-color: #F8FAFC;
+  }
+
+  /* Transisi halus saat flash alert auto-dismiss */
+  .alert-banner, .alert-success-banner, .alert-danger-banner {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .alert-dismissing {
+    opacity: 0 !important;
+    transform: translateY(-4px);
+    pointer-events: none;
+  }
+
+  /* Toast Notifikasi Formal (Non-AI: datar, crisp, tema UNM) */
+  .sisapras-toast-stack {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 12000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 380px;
+    width: calc(100vw - 32px);
+    pointer-events: none;
+  }
+  .sisapras-toast {
+    pointer-events: auto;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #0F172A;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .sisapras-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .sisapras-toast.toast-success { border-color: #BBF7D0; }
+  .sisapras-toast.toast-error { border-color: #FECACA; }
+  .sisapras-toast.toast-warning { border-color: #FED7AA; }
+  .sisapras-toast-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: inline-flex;
+  }
+  .sisapras-toast-body {
+    flex: 1;
+    font-weight: 500;
+  }
+  .sisapras-toast-close {
+    background: none;
+    border: none;
+    color: #64748B;
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+  }
+  .sisapras-toast-close:hover {
+    color: #0F172A;
+  }
+
+  /* Modal Konfirmasi Formal (Selaras modal UNM) */
+  .sisapras-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.50);
+    z-index: 12500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .sisapras-confirm-overlay.open {
+    display: flex;
+  }
+  .sisapras-confirm-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .sisapras-confirm-head {
+    padding: 16px 20px 12px 20px;
+    border-bottom: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sisapras-confirm-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+  }
+  .sisapras-confirm-msg {
+    padding: 14px 20px 18px 20px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+  }
+  .sisapras-confirm-foot {
+    padding: 12px 20px;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .sisapras-confirm-cancel {
+    background: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sisapras-confirm-cancel:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+  }
+  .sisapras-confirm-ok {
+    background: #08296E;
+    color: #FFFFFF;
+    border: 1px solid #08296E;
+    border-radius: 7px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sisapras-confirm-ok:hover {
+    background: #061E52;
+  }
+  .sisapras-confirm-ok.danger {
+    background: #DC2626;
+    border-color: #DC2626;
+  }
+  .sisapras-confirm-ok.danger:hover {
+    background: #B91C1C;
+  }
+</style>
+
+<div id="sisaprasToastStack" class="sisapras-toast-stack" aria-live="polite"></div>
+
+<div id="sisaprasConfirmModal" class="sisapras-confirm-overlay" role="dialog" aria-modal="true">
+  <div class="sisapras-confirm-box">
+    <div class="sisapras-confirm-head">
+      <h3 id="sisaprasConfirmTitle" class="sisapras-confirm-title">Konfirmasi Tindakan</h3>
+      <button type="button" class="sisapras-toast-close" onclick="closeConfirmDialog()" aria-label="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p id="sisaprasConfirmMsg" class="sisapras-confirm-msg"></p>
+    <div class="sisapras-confirm-foot">
+      <button type="button" class="sisapras-confirm-cancel" onclick="closeConfirmDialog()">Batal</button>
+      <button type="button" id="sisaprasConfirmOkBtn" class="sisapras-confirm-ok">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    let pendingConfirmAction = null;
+
+    window.showSystemToast = function(message, type) {
+      type = type || 'info';
+      const stack = document.getElementById('sisaprasToastStack');
+      if (!stack) return;
+
+      const iconMap = {
+        success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+        error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        warning: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ED7411" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08296E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = 'sisapras-toast toast-' + type;
+      toast.innerHTML =
+        '<span class="sisapras-toast-icon">' + (iconMap[type] || iconMap.info) + '</span>' +
+        '<span class="sisapras-toast-body"></span>' +
+        '<button type="button" class="sisapras-toast-close" aria-label="Tutup">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+        '</button>';
+      toast.querySelector('.sisapras-toast-body').textContent = message;
+
+      const removeToast = function() {
+        toast.classList.remove('visible');
+        setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 200);
+      };
+      toast.querySelector('.sisapras-toast-close').addEventListener('click', removeToast);
+
+      stack.appendChild(toast);
+      requestAnimationFrame(function() { toast.classList.add('visible'); });
+      setTimeout(removeToast, 4500);
+    };
+
+    window.openConfirmDialog = function(opts) {
+      const overlay = document.getElementById('sisaprasConfirmModal');
+      const titleEl = document.getElementById('sisaprasConfirmTitle');
+      const msgEl = document.getElementById('sisaprasConfirmMsg');
+      const okBtn = document.getElementById('sisaprasConfirmOkBtn');
+      if (!overlay) return;
+
+      titleEl.textContent = (opts && opts.title) ? opts.title : 'Konfirmasi Tindakan';
+      msgEl.textContent = (opts && opts.message) ? opts.message : 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+      okBtn.textContent = (opts && opts.confirmText) ? opts.confirmText : 'Ya, Lanjutkan';
+      okBtn.className = 'sisapras-confirm-ok' + (opts && opts.danger ? ' danger' : '');
+
+      pendingConfirmAction = (opts && typeof opts.onConfirm === 'function') ? opts.onConfirm : null;
+      overlay.classList.add('open');
+    };
+
+    window.closeConfirmDialog = function() {
+      const overlay = document.getElementById('sisaprasConfirmModal');
+      if (overlay) overlay.classList.remove('open');
+      pendingConfirmAction = null;
+    };
+
+    window.confirmFormSubmit = function(event, form, title, message, confirmText, isDanger) {
+      if (form.dataset.confirmed === '1') {
+        form.dataset.confirmed = '';
+        return true;
+      }
+      if (event) event.preventDefault();
+      window.openConfirmDialog({
+        title: title || 'Konfirmasi Tindakan',
+        message: message || 'Apakah Anda yakin ingin melanjutkan?',
+        confirmText: confirmText || 'Ya, Lanjutkan',
+        danger: isDanger !== false,
+        onConfirm: function() {
+          form.dataset.confirmed = '1';
+          form.submit();
+        }
+      });
+      return false;
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const okBtn = document.getElementById('sisaprasConfirmOkBtn');
+      const overlay = document.getElementById('sisaprasConfirmModal');
+
+      if (okBtn) {
+        okBtn.addEventListener('click', function() {
+          const action = pendingConfirmAction;
+          window.closeConfirmDialog();
+          if (action) action();
+        });
+      }
+      if (overlay) {
+        overlay.addEventListener('click', function(e) {
+          if (e.target === overlay) window.closeConfirmDialog();
+        });
+      }
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) {
+          window.closeConfirmDialog();
+        }
+      });
+
+      // Auto-dismiss flash alerts setelah 5 detik (kecuali validasi list panjang)
+      document.querySelectorAll('.alert-banner, .alert-success-banner, .alert-danger-banner').forEach(function(el) {
+        if (el.querySelector('ul')) return; // Biarkan daftar error validasi tetap terbaca
+        setTimeout(function() {
+          if (!el || !el.parentNode) return;
+          el.classList.add('alert-dismissing');
+          setTimeout(function() {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 260);
+        }, 5000);
+      });
+    });
+  })();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Handle static form submissions gracefully on Cloudflare Pages
+  document.querySelectorAll('form').forEach(function (form) {
+    var action = form.getAttribute('action') || '';
+    var method = (form.getAttribute('method') || 'GET').toUpperCase();
+
+    if (action.indexOf('login') !== -1 && method === 'POST') {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var idInput = form.querySelector('input[name="nomor_induk"]');
+        var val = idInput ? idInput.value.trim() : '';
+        if (val.indexOf('1985') === 0) {
+          window.location.href = 'admin-dashboard.html';
+        } else if (val.indexOf('199') === 0 || val.indexOf('197') === 0) {
+          window.location.href = 'pengelola-dashboard.html';
+        } else {
+          window.location.href = 'mahasiswa-dashboard.html';
+        }
+      });
+    } else if (action.indexOf('logout') !== -1 || (form.innerText && form.innerText.toLowerCase().indexOf('keluar') !== -1)) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = 'login.html';
+      });
+    } else if (action.indexOf('mahasiswa-peminjaman-alat.html') !== -1 && method === 'GET') {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var qInput = form.querySelector('input[name="q"]');
+        var q = qInput ? qInput.value.trim().toLowerCase() : '';
+        document.querySelectorAll('.item-card').forEach(function (card) {
+          var text = (card.innerText || '').toLowerCase();
+          card.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
+        });
+      });
+    } else if (method === 'POST' || method === 'PUT' || method === 'DELETE') {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Mode Mockup Statis: Perubahan tidak disimpan ke server database.');
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>
