@@ -986,7 +986,7 @@
     .workspace, .main-content { padding: 24px 32px; gap: 18px; }
     .page-title { font-size: 18px; letter-spacing: -0.3px; }
     .page-subtitle { font-size: 12.5px; }
-    .btn-header-room, .badge-role-pill { font-size: 12.5px; height: 38px; padding: 0 14px; }
+    .btn-header-room, .btn-header-pengelola, .badge-role-pill { font-size: 11px; font-weight: 600; height: 28px; padding: 0 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap; }
     .user-dropdown-panel { width: 255px; border-color: #E2E8F0; }
     .user-dropdown-name { font-size: 12.5px; }
     .user-dropdown-email, .user-dropdown-tag { font-size: 10.5px; }
@@ -1141,7 +1141,7 @@
   </style>
 <script id="browser-logger-active">
 (function() {
-    const ENDPOINT = 'pembukaan.html_boost/browser-logs';
+    const ENDPOINT = '/_boost/browser-logs';
     const logQueue = [];
     let flushTimeout = null;
     const captureTypes = ["error","warning","info","log","debug","table"];
@@ -1388,7 +1388,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span>Persetujuan Pinjam</span>
           </div>
-                      <span class="nav-badge-count">2</span>
+                      <span class="nav-badge-count">3</span>
                   </a>
 
         <!-- 2. Riwayat Keputusan -->
@@ -1485,8 +1485,8 @@
                 <div class="user-dropdown-sep"></div>
 
                 <!-- 4. Keluar (Logout) -->
-                <form action="login.html" method="POST" style="margin:0;">
-                  <input type="hidden" name="_token" value="kw03ANLSALOikMBwdWleNNTezM4UVsJjYmcL9wDP" autocomplete="off">                  <button type="submit" class="user-dropdown-btn logout">
+                <form action="/logout" method="POST" style="margin:0;">
+                  <input type="hidden" name="_token" value="HNzh2Vm3YyqQzOVkSZbHZwlqGRKepqts6DmlFmXI" autocomplete="off">                  <button type="submit" class="user-dropdown-btn logout">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     <span>Keluar (Logout)</span>
                   </button>
@@ -1502,30 +1502,30 @@
         <div class="toolbar-left">
           <!-- Button Group Filter Status Riwayat -->
           <div class="filter-btn-group">
-            <a href="pengelola-riwayat.html?status=semua"
+            <a href="pengelola-riwayat.html"
                class="filter-btn active"
                title="Tampilkan seluruh riwayat keputusan">
               <span>Semua</span>
-              <span class="btn-badge">5</span>
+              <span class="btn-badge">8</span>
             </a>
 
-            <a href="pengelola-riwayat.html?status=disetujui"
+            <a href="pengelola-riwayat.html"
                class="filter-btn "
                title="Permohonan yang telah disetujui">
               <span>Disetujui</span>
-              <span class="btn-badge">4</span>
+              <span class="btn-badge">5</span>
             </a>
 
-            <a href="pengelola-riwayat.html?status=ditolak"
+            <a href="pengelola-riwayat.html"
                class="filter-btn "
                title="Permohonan yang telah ditolak">
               <span>Ditolak</span>
-              <span class="btn-badge">1</span>
+              <span class="btn-badge">3</span>
             </a>
           </div>
 
           <!-- Search Form (Nempel Langsung di Samping Button Group) -->
-          <form method="GET" action="pengelola-riwayat.html" class="toolbar-search-form">
+          <form method="GET" action="/pengelola/riwayat" class="toolbar-search-form">
             <input type="hidden" name="status" value="semua">
             <div class="search-input-box">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2">
@@ -1539,7 +1539,7 @@
 
         <div class="toolbar-right">
           <div class="toolbar-meta-badge">
-            Menampilkan <strong>5</strong> Riwayat
+            Menampilkan <strong>8</strong> Riwayat
           </div>
         </div>
       </div>
@@ -1548,7 +1548,7 @@
       <div class="table-card">
         <div class="table-caption-bar">
           <span class="table-caption-title">Riwayat Keputusan Pinjaman</span>
-          <span class="table-caption-meta">Menampilkan 5 Data Riwayat</span>
+          <span class="table-caption-meta">Menampilkan 8 Data Riwayat</span>
         </div>
 
         <table class="approval-table">
@@ -1564,6 +1564,123 @@
           </thead>
           <tbody>
                         <tr class="">
+              <td>
+                <span class="trx-id">TRX-2026-0026</span>
+                <span class="trx-date">26 Nov 2026</span>
+                <span class="trx-time-badge">08:00 - 15:00 WITA</span>
+              </td>
+              <td>
+                <span class="mhs-name">Warnisyah Armin</span>
+                <span class="mhs-nim">NIM: 250210500034</span>
+                <span class="mhs-class">Teknik Komputer</span>
+              </td>
+              <td>
+                <div class="asset-name-title">Arduino UNO</div>
+                <div style="margin-top: 3px;">
+                  <span class="badge-asset-code" style="font-size: 12px;">ARD-UNO-01</span>
+                </div>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <div class="stock-stack">
+                  <span class="stock-box-total">Diminta: 1 Unit</span>
+                  <span class="stock-box-ready">Tersedia: 15 Unit</span>
+                </div>
+              </td>
+              <td>
+                <span class="sched-lecturer">hgu/</span>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+                                      <span class="badge-status-box" style="background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; width: 85px; text-align: center;">
+                      Disetujui
+                    </span>
+                  
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:27,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0026&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-26 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-27 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;tftyst&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;hgu\/&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM Fisik Asli Mahasiswa | Catatan: dtf2ku&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;belum_kembali&quot;,&quot;created_at&quot;:&quot;2026-11-26T04:15:39.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-26T04:16:30.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;26 Nov 2026, 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T06:08:11.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:15,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-26T04:16:30.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                    <span>Detail</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+                        <tr class="row-striped">
+              <td>
+                <span class="trx-id">TRX-2026-0023</span>
+                <span class="trx-date">25 Nov 2026</span>
+                <span class="trx-time-badge">08:00 - 15:00 WITA</span>
+              </td>
+              <td>
+                <span class="mhs-name">Warnisyah Armin</span>
+                <span class="mhs-nim">NIM: 250210500034</span>
+                <span class="mhs-class">Teknik Komputer</span>
+              </td>
+              <td>
+                <div class="asset-name-title">Arduino UNO</div>
+                <div style="margin-top: 3px;">
+                  <span class="badge-asset-code" style="font-size: 12px;">ARD-UNO-01</span>
+                </div>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <div class="stock-stack">
+                  <span class="stock-box-total">Diminta: 1 Unit</span>
+                  <span class="stock-box-ready">Tersedia: 15 Unit</span>
+                </div>
+              </td>
+              <td>
+                <span class="sched-lecturer">...</span>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+                                      <span class="badge-status-box" style="background:#FEE2E2; color:#DC2626; border:1px solid #FECACA; width: 85px; text-align: center;">
+                      Ditolak
+                    </span>
+                  
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:23,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0023&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-25 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-26 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;praktek&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;...&quot;,&quot;status&quot;:&quot;ditolak&quot;,&quot;catatan_pengelola&quot;:&quot;Jadwal penggunaan bentrok atau kuota peminjaman penuh.&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;belum_kembali&quot;,&quot;created_at&quot;:&quot;2026-11-25T07:31:23.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T07:32:25.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;25 Nov 2026, 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T06:08:11.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:15,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-26T04:16:30.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                    <span>Detail</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+                        <tr class="">
+              <td>
+                <span class="trx-id">TRX-2026-0009</span>
+                <span class="trx-date">18 Nov 2026</span>
+                <span class="trx-time-badge">08:00 - 15:00 WITA</span>
+              </td>
+              <td>
+                <span class="mhs-name">Mahasiswa FT UNM (250210500)</span>
+                <span class="mhs-nim">NIM: 250210500</span>
+                <span class="mhs-class">PTIK</span>
+              </td>
+              <td>
+                <div class="asset-name-title">Arduino UNO</div>
+                <div style="margin-top: 3px;">
+                  <span class="badge-asset-code" style="font-size: 12px;">ARD-UNO-01</span>
+                </div>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <div class="stock-stack">
+                  <span class="stock-box-total">Diminta: 2 Unit</span>
+                  <span class="stock-box-ready">Tersedia: 15 Unit</span>
+                </div>
+              </td>
+              <td>
+                <span class="sched-lecturer">Dosen Pengampu Praktikum</span>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+                                      <span class="badge-status-box" style="background:#FEE2E2; color:#DC2626; border:1px solid #FECACA; width: 85px; text-align: center;">
+                      Ditolak
+                    </span>
+                  
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:9,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0009&quot;,&quot;user_id&quot;:29,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-18 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-19 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;praktek&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;ditolak&quot;,&quot;catatan_pengelola&quot;:&quot;Jadwal penggunaan bentrok atau kuota peminjaman penuh.&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;belum_kembali&quot;,&quot;created_at&quot;:&quot;2026-11-18T03:10:07.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T07:18:43.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026, 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:29,&quot;name&quot;:&quot;Mahasiswa FT UNM (250210500)&quot;,&quot;nomor_induk&quot;:&quot;250210500&quot;,&quot;email&quot;:&quot;250210500@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:5,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T03:07:59.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-24T02:09:28.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:5,&quot;program_studi_id&quot;:1,&quot;angkatan&quot;:2024,&quot;nama_kelas&quot;:&quot;PTIK A 24&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:1,&quot;kode_prodi&quot;:&quot;PTIK&quot;,&quot;nama_prodi&quot;:&quot;Pendidikan Teknik Informatika dan Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:15,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-26T04:16:30.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                    <span>Detail</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+                        <tr class="row-striped">
               <td>
                 <span class="trx-id">TRX-2026-0019</span>
                 <span class="trx-date">22 Nov 2026</span>
@@ -1593,16 +1710,16 @@
                 <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
                                       <span class="badge-status-box" style="background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; width: 85px; text-align: center;">
-                      DISETUJUI
+                      Disetujui
                     </span>
                   
-                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:22,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:42,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T07:14:15.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:56.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:42,&quot;kode_sarpras&quot;:&quot;RST-KIT-01&quot;,&quot;nama_sarpras&quot;:&quot;Resistor&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-01&quot;,&quot;jumlah_total&quot;:50,&quot;jumlah_tersedia&quot;:48,&quot;maks_pinjam&quot;:5,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Resistor Metal Film Assorted Kit 1\/4W (10\u03a9 - 1M\u03a9, Toleransi 1%)&quot;,&quot;foto&quot;:&quot;sarpras\/resistor.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-18T01:55:07.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:22,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:42,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T07:14:15.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026, 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T06:08:11.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:42,&quot;kode_sarpras&quot;:&quot;RST-KIT-01&quot;,&quot;nama_sarpras&quot;:&quot;Resistor&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:50,&quot;jumlah_tersedia&quot;:48,&quot;maks_pinjam&quot;:5,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Resistor Metal Film Assorted Kit 1\/4W (10\u03a9 - 1M\u03a9, Toleransi 1%)&quot;,&quot;foto&quot;:&quot;sarpras\/resistor.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-18T01:55:07.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
                     <span>Detail</span>
                   </button>
                 </div>
               </td>
             </tr>
-                        <tr class="row-striped">
+                        <tr class="">
               <td>
                 <span class="trx-id">TRX-2026-0019</span>
                 <span class="trx-date">22 Nov 2026</span>
@@ -1622,7 +1739,7 @@
               <td style="text-align: center; vertical-align: middle;">
                 <div class="stock-stack">
                   <span class="stock-box-total">Diminta: 2 Unit</span>
-                  <span class="stock-box-ready">Tersedia: 16 Unit</span>
+                  <span class="stock-box-ready">Tersedia: 15 Unit</span>
                 </div>
               </td>
               <td>
@@ -1632,16 +1749,16 @@
                 <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
                                       <span class="badge-status-box" style="background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; width: 85px; text-align: center;">
-                      DISETUJUI
+                      Disetujui
                     </span>
                   
-                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:21,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:&quot;pengembalian\/2g4LBBSmfFQLBRTRfV0EfJoj3PSJYV5I0yJVxtd7.jpg&quot;,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:49:19.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:56.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-02&quot;,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:16,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:21,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0019&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-22 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-23 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;uas&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;disetujui&quot;,&quot;catatan_pengelola&quot;:&quot;Lokasi: Bengkel IT | Jaminan: KTM \/ Kartu Mahasiswa | Catatan: Disetujui oleh pengelola Bengkel IT&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:&quot;pengembalian\/2g4LBBSmfFQLBRTRfV0EfJoj3PSJYV5I0yJVxtd7.jpg&quot;,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Barang telah dibersihkan dan diserahkan dalam kondisi lengkap ke loket pengelola laboratorium.&quot;,&quot;status_pengembalian&quot;:&quot;menunggu_cek_fisik&quot;,&quot;created_at&quot;:&quot;2026-11-22T02:25:42.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:49:19.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;22 Nov 2026, 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T06:08:11.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:15,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-26T04:16:30.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
                     <span>Detail</span>
                   </button>
                 </div>
               </td>
             </tr>
-                        <tr class="">
+                        <tr class="row-striped">
               <td>
                 <span class="trx-id">TRX-2026-0011</span>
                 <span class="trx-date">18 Nov 2026</span>
@@ -1661,7 +1778,7 @@
               <td style="text-align: center; vertical-align: middle;">
                 <div class="stock-stack">
                   <span class="stock-box-total">Diminta: 2 Unit</span>
-                  <span class="stock-box-ready">Tersedia: 16 Unit</span>
+                  <span class="stock-box-ready">Tersedia: 15 Unit</span>
                 </div>
               </td>
               <td>
@@ -1671,16 +1788,16 @@
                 <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
                                       <span class="badge-status-box" style="background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; width: 85px; text-align: center;">
-                      DISETUJUI
+                      Disetujui
                     </span>
                   
-                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:17,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0011&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_aktual&quot;:&quot;2026-11-18 23:27:39&quot;,&quot;waktu_keterangan&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;keperluan&quot;:&quot;...&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;...&quot;,&quot;status&quot;:&quot;selesai&quot;,&quot;catatan_pengelola&quot;:&quot;KENDALA\/KERUSAKAN: rusak (Pemeriksa: Fahrul, S.Pd., M.T. - 18 Nov 2026, 23:28 WITA)&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:&quot;pengembalian\/khCdJn3HW05G5SDf1uY1wPc5XJWh0RtNEgpeCZEZ.jpg&quot;,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Kondisi Baik &amp; Lengkap: Barang telah dibersihkan dan diserahkan dalam kondisi lengkap.&quot;,&quot;status_pengembalian&quot;:&quot;kendala_kerusakan&quot;,&quot;created_at&quot;:&quot;2026-11-18T22:54:47.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T23:28:31.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026 \u2022 08:00 - 12:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:56.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-02&quot;,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:16,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:17,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0011&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_aktual&quot;:&quot;2026-11-18 23:27:39&quot;,&quot;waktu_keterangan&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;keperluan&quot;:&quot;...&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;...&quot;,&quot;status&quot;:&quot;selesai&quot;,&quot;catatan_pengelola&quot;:&quot;KENDALA\/KERUSAKAN: rusak (Pemeriksa: Fahrul, S.Pd., M.T. - 18 Nov 2026, 23:28 WITA)&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:&quot;pengembalian\/khCdJn3HW05G5SDf1uY1wPc5XJWh0RtNEgpeCZEZ.jpg&quot;,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:&quot;Kondisi Baik &amp; Lengkap: Barang telah dibersihkan dan diserahkan dalam kondisi lengkap.&quot;,&quot;status_pengembalian&quot;:&quot;kendala_kerusakan&quot;,&quot;created_at&quot;:&quot;2026-11-18T22:54:47.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T23:28:31.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026, 08:00 - 12:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T06:08:11.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:15,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-26T04:16:30.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
                     <span>Detail</span>
                   </button>
                 </div>
               </td>
             </tr>
-                        <tr class="row-striped">
+                        <tr class="">
               <td>
                 <span class="trx-id">TRX-2026-0018</span>
                 <span class="trx-date">18 Nov 2026</span>
@@ -1700,7 +1817,7 @@
               <td style="text-align: center; vertical-align: middle;">
                 <div class="stock-stack">
                   <span class="stock-box-total">Diminta: 2 Unit</span>
-                  <span class="stock-box-ready">Tersedia: 16 Unit</span>
+                  <span class="stock-box-ready">Tersedia: 15 Unit</span>
                 </div>
               </td>
               <td>
@@ -1710,16 +1827,16 @@
                 <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
                                       <span class="badge-status-box" style="background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; width: 85px; text-align: center;">
-                      DISETUJUI
+                      Disetujui
                     </span>
                   
-                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:18,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0018&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_aktual&quot;:&quot;2026-11-18 23:27:01&quot;,&quot;waktu_keterangan&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;keperluan&quot;:&quot;...&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;...&quot;,&quot;status&quot;:&quot;selesai&quot;,&quot;catatan_pengelola&quot;:&quot;Pengecekan fisik selesai, Arduino Uno R3 Starter Kit diuji display\/fungsi normal, siap dipinjamkan kembali. Lokasi Simpan: Rak Aksesori \u2022 Laboran: Fahrul, S.Pd., M.T. (18 Nov 2026, 23:27 WITA)&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;selesai_diterima&quot;,&quot;created_at&quot;:&quot;2026-11-18T22:54:47.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T23:27:01.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026 \u2022 08:00 - 12:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:56.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-02&quot;,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:16,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:18,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0018&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:5,&quot;jumlah&quot;:2,&quot;tgl_pinjam&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-18 00:00:00&quot;,&quot;tgl_kembali_aktual&quot;:&quot;2026-11-18 23:27:01&quot;,&quot;waktu_keterangan&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;keperluan&quot;:&quot;...&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;...&quot;,&quot;status&quot;:&quot;selesai&quot;,&quot;catatan_pengelola&quot;:&quot;Pengecekan fisik selesai, Arduino Uno R3 Starter Kit diuji display\/fungsi normal, siap dipinjamkan kembali. Lokasi Simpan: Rak Aksesori \u2022 Laboran: Fahrul, S.Pd., M.T. (18 Nov 2026, 23:27 WITA)&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;selesai_diterima&quot;,&quot;created_at&quot;:&quot;2026-11-18T22:54:47.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T23:27:01.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 12:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026, 08:00 - 12:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T06:08:11.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:5,&quot;kode_sarpras&quot;:&quot;ARD-UNO-01&quot;,&quot;nama_sarpras&quot;:&quot;Arduino UNO&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:20,&quot;jumlah_tersedia&quot;:15,&quot;maks_pinjam&quot;:2,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Microcontroller Board ATmega328P R3 DIP dengan Kabel USB Type-A\/B&quot;,&quot;foto&quot;:&quot;sarpras\/arduino-uno.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-10T11:52:10.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-26T04:16:30.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
                     <span>Detail</span>
                   </button>
                 </div>
               </td>
             </tr>
-                        <tr class="">
+                        <tr class="row-striped">
               <td>
                 <span class="trx-id">TRX-2026-0001</span>
                 <span class="trx-date">18 Nov 2026</span>
@@ -1749,10 +1866,10 @@
                 <!-- STATUS KEPUTUSAN (BEBAS AMBIGUITAS DENGAN STATUS BADGE JELAS & TOMBOL DETAIL) -->
                 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
                                       <span class="badge-status-box" style="background:#FEE2E2; color:#DC2626; border:1px solid #FECACA; width: 85px; text-align: center;">
-                      DITOLAK
+                      Ditolak
                     </span>
                   
-                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:7,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0001&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:42,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-18 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-19 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;untuk uTS&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;ditolak&quot;,&quot;catatan_pengelola&quot;:&quot;masa bakso&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;belum_kembali&quot;,&quot;created_at&quot;:&quot;2026-11-18T02:43:31.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:58:28.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026 \u2022 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T06:58:56.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:42,&quot;kode_sarpras&quot;:&quot;RST-KIT-01&quot;,&quot;nama_sarpras&quot;:&quot;Resistor&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;lokasi_rak&quot;:&quot;RAK-BKL-01&quot;,&quot;jumlah_total&quot;:50,&quot;jumlah_tersedia&quot;:48,&quot;maks_pinjam&quot;:5,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Resistor Metal Film Assorted Kit 1\/4W (10\u03a9 - 1M\u03a9, Toleransi 1%)&quot;,&quot;foto&quot;:&quot;sarpras\/resistor.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-18T01:55:07.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
+                  <button type="button" class="btn-detail-pill" onclick='openHistoryDetailModal({&quot;id&quot;:7,&quot;kode_peminjaman&quot;:&quot;TRX-2026-0001&quot;,&quot;user_id&quot;:28,&quot;sarpras_id&quot;:42,&quot;jumlah&quot;:1,&quot;tgl_pinjam&quot;:&quot;2026-11-18 08:00:00&quot;,&quot;tgl_kembali_rencana&quot;:&quot;2026-11-19 16:00:00&quot;,&quot;tgl_kembali_aktual&quot;:null,&quot;waktu_keterangan&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;keperluan&quot;:&quot;untuk uTS&quot;,&quot;dosen_penanggung_jawab&quot;:&quot;Dosen Pengampu Praktikum&quot;,&quot;status&quot;:&quot;ditolak&quot;,&quot;catatan_pengelola&quot;:&quot;masa bakso&quot;,&quot;foto_sebelum&quot;:null,&quot;foto_sesudah&quot;:null,&quot;catatan_kondisi_awal&quot;:null,&quot;catatan_kondisi_kembali&quot;:null,&quot;status_pengembalian&quot;:&quot;belum_kembali&quot;,&quot;created_at&quot;:&quot;2026-11-18T02:43:31.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:58:28.000000Z&quot;,&quot;waktu_formatted&quot;:&quot;08:00 - 15:00 WITA&quot;,&quot;jadwal_lengkap&quot;:&quot;18 Nov 2026, 08:00 - 15:00 WITA&quot;,&quot;user&quot;:{&quot;id&quot;:28,&quot;name&quot;:&quot;Warnisyah Armin&quot;,&quot;nomor_induk&quot;:&quot;250210500034&quot;,&quot;email&quot;:&quot;250210500034@mhs.unm.ac.id&quot;,&quot;role&quot;:&quot;mahasiswa&quot;,&quot;ruangan_id&quot;:null,&quot;kelas_id&quot;:45,&quot;status_akun&quot;:&quot;aktif&quot;,&quot;approved_at&quot;:null,&quot;approved_by&quot;:null,&quot;jabatan&quot;:null,&quot;created_at&quot;:&quot;2026-11-18T01:55:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-25T06:08:11.000000Z&quot;,&quot;kelas&quot;:{&quot;id&quot;:45,&quot;program_studi_id&quot;:2,&quot;angkatan&quot;:2025,&quot;nama_kelas&quot;:&quot;TEKOM C 25&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;program_studi&quot;:{&quot;id&quot;:2,&quot;kode_prodi&quot;:&quot;TEKOM&quot;,&quot;nama_prodi&quot;:&quot;Teknik Komputer&quot;,&quot;created_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-21T15:59:52.000000Z&quot;}}},&quot;sarpras&quot;:{&quot;id&quot;:42,&quot;kode_sarpras&quot;:&quot;RST-KIT-01&quot;,&quot;nama_sarpras&quot;:&quot;Resistor&quot;,&quot;jenis_perabot&quot;:null,&quot;jenis_sarpras&quot;:&quot;alat_bahan&quot;,&quot;ruangan_id&quot;:27,&quot;jumlah_total&quot;:50,&quot;jumlah_tersedia&quot;:48,&quot;maks_pinjam&quot;:5,&quot;kondisi&quot;:&quot;baik&quot;,&quot;status&quot;:&quot;tersedia&quot;,&quot;spesifikasi&quot;:&quot;Resistor Metal Film Assorted Kit 1\/4W (10\u03a9 - 1M\u03a9, Toleransi 1%)&quot;,&quot;foto&quot;:&quot;sarpras\/resistor.jpg&quot;,&quot;created_at&quot;:&quot;2026-11-18T01:55:07.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-22T10:09:18.000000Z&quot;,&quot;ruangan&quot;:{&quot;id&quot;:27,&quot;kode_ruangan&quot;:&quot;RNG-BAV-03&quot;,&quot;nama_ruangan&quot;:&quot;Bengkel IT&quot;,&quot;jenis_ruangan&quot;:&quot;alat_bahan&quot;,&quot;lokasi_gedung&quot;:&quot;AE Lantai 2&quot;,&quot;pj_ruangan&quot;:&quot;Fahrul, S.Pd., M.T.&quot;,&quot;nip_pj&quot;:&quot;NIP. 19920303 201803 1 003&quot;,&quot;role_pj&quot;:&quot;Kepala Unit Bengkel IT&quot;,&quot;kondisi&quot;:&quot;tersedia&quot;,&quot;kapasitas_kursi&quot;:40,&quot;kapasitas_meja&quot;:20,&quot;kuota_maks_kursi&quot;:10,&quot;kuota_maks_meja&quot;:10,&quot;catatan_mebelair&quot;:null,&quot;created_at&quot;:&quot;2026-11-15T14:34:33.000000Z&quot;,&quot;updated_at&quot;:&quot;2026-11-18T02:55:30.000000Z&quot;}}})' title="Lihat Rekam Jejak Detail">
                     <span>Detail</span>
                   </button>
                 </div>
@@ -1879,10 +1996,10 @@
           <div style="display: flex; align-items: center; justify-content: center; gap: 14px; border-bottom: 2px solid #08296E; padding-bottom: 12px; margin-bottom: 14px;">
             <img src="images/logo-unm-white.png" alt="Logo UNM" style="height: 48px; width: auto; filter: invert(1) brightness(0.2);">
             <div style="text-align: center;">
-              <div style="font-size: 11px; font-weight: 800; color: #08296E; letter-spacing: 0.5px;">KEMENTERIAN PENDIDIKAN, KEBUDAYAAN, RISET, DAN TEKNOLOGI</div>
-              <div style="font-size: 12px; font-weight: 800; color: #0F172A;">UNIVERSITAS NEGERI MAKASSAR (UNM)</div>
+              <div style="font-size: 11px; font-weight: 800; color: #08296E; letter-spacing: 0.5px;">KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI</div>
+              <div style="font-size: 12px; font-weight: 800; color: #0F172A;">UNIVERSITAS NEGERI MAKASSAR</div>
               <div style="font-size: 12px; font-weight: 700; color: #ED7411;">JURUSAN TEKNIK INFORMATIKA DAN KOMPUTER</div>
-              <div style="font-size: 11.5px; color: #64748B;">Gedung FT UNM Parangtambung, Jl. Mallengkeri Raya, Makassar • surel: jtik@unm.ac.id</div>
+              <div style="font-size: 11px; color: #64748B;">JL. Daeng Tata Raya Parangtambung Makassar - 90224 | Email: jtik@unm.ac.id | Laman tik.ft.unm.ac.id</div>
             </div>
           </div>
 
@@ -1938,26 +2055,26 @@
           <!-- KARTU JAMINAN FISIK KTM DIGITAL -->
           <div style="margin-top: 14px; border: 1.5px dashed #0091FF; border-radius: 8px; padding: 12px; background: #F0F7FF;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span style="font-size: 11.5px; font-weight: 800; color: #0070F3; letter-spacing: 0.3px;">JAMINAN FISIK RESMI: KARTU TANDA MAHASISWA (KTM)</span>
-              <span style="background: #DCFCE7; color: #166534; font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;">TERVERIFIKASI AKTIF</span>
+              <span style="font-size: 11.5px; font-weight: 800; color: #0070F3; letter-spacing: 0.2px;">Jaminan Fisik Resmi: Kartu Tanda Mahasiswa (KTM)</span>
+              <span style="background: #DCFCE7; color: #166534; font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;">Terverifikasi Aktif</span>
             </div>
             
             <!-- DESAIN KTM CARD MOCKUP -->
             <div style="background: linear-gradient(135deg, #08296E 0%, #174092 100%); color: #FFFFFF; border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 8px rgba(8, 41, 110, 0.2);">
               <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 36px; height: 46px; background: #FFFFFF; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: #64748B; font-weight: 700; text-align: center; border: 1px solid #CBD5E1;">
-                  PAS<br>FOTO
+                <div style="width: 36px; height: 46px; background: #FFFFFF; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #64748B; font-weight: 700; text-align: center; border: 1px solid #CBD5E1;">
+                  Pas<br>Foto
                 </div>
                 <div>
-                  <div style="font-size: 11.5px; color: #FCD34D; font-weight: 700; letter-spacing: 0.5px;">UNIVERSITAS NEGERI MAKASSAR</div>
+                  <div style="font-size: 11.5px; color: #FCD34D; font-weight: 700; letter-spacing: 0.3px;">Universitas Negeri Makassar</div>
                   <div id="ktmCardNama" style="font-size: 11px; font-weight: 800; color: #FFFFFF; margin-top: 1px;">-</div>
                   <div id="ktmCardNim" style="font-size: 11.5px; color: #E2E8F0; font-family: monospace;">NIM: -</div>
                   <div id="ktmCardProdi" style="font-size: 11.5px; color: #BAE6FD; margin-top: 1px;">-</div>
                 </div>
               </div>
               <div style="text-align: right;">
-                <div style="font-size: 11.5px; color: #94A3B8;">KARTU MAHASISWA</div>
-                <div style="font-size: 11.5px; font-weight: 800; color: #22C55E;">VALID 2026</div>
+                <div style="font-size: 11.5px; color: #94A3B8;">Kartu Mahasiswa</div>
+                <div style="font-size: 11.5px; font-weight: 800; color: #22C55E;">Valid 2026</div>
               </div>
             </div>
           </div>
@@ -1982,19 +2099,17 @@
         <button type="button" class="btn-close-modal" onclick="closeProfileModal()">×</button>
       </div>
 
-      <form action="pembukaan.htmlprofile/update" method="POST">
-        <input type="hidden" name="_token" value="kw03ANLSALOikMBwdWleNNTezM4UVsJjYmcL9wDP" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+      <form action="/profile/update" method="POST">
+        <input type="hidden" name="_token" value="HNzh2Vm3YyqQzOVkSZbHZwlqGRKepqts6DmlFmXI" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
           <!-- Kartu Identitas Singkat -->
           <div style="display: flex; align-items: center; gap: 14px; background: #F8FAFC; padding: 12px 14px; border-radius: 8px; border: 1px solid #E2E8F0;">
-            <div class="user-avatar-initial" style="width: 44px; height: 44px; font-size: 16px;">
+            <div class="user-avatar-initial" style="width: 44px; height: 44px; font-size: 16px; flex-shrink: 0;">
               F
             </div>
             <div>
               <div style="font-size: 13px; font-weight: 700; color: #0F172A;">Fahrul, S.Pd., M.T.</div>
-              <div style="font-size: 12px; color: #64748B;">Nomor Induk / NIP: <strong>199203032018031003</strong></div>
-              <div style="display: flex; gap: 6px; margin-top: 4px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px;">
                 <span style="background: #0F172A; color: #FFFFFF; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">Bengkel IT</span>
-                <span style="background: #DCFCE7; color: #15803D; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">Akun Aktif</span>
               </div>
             </div>
           </div>
@@ -2049,21 +2164,21 @@
         <button type="button" class="btn-close-modal" onclick="closeChangePasswordModal()">×</button>
       </div>
 
-      <form action="pembukaan.htmlprofile/password" method="POST">
-        <input type="hidden" name="_token" value="kw03ANLSALOikMBwdWleNNTezM4UVsJjYmcL9wDP" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;">
+      <form action="/profile/password" method="POST">
+        <input type="hidden" name="_token" value="HNzh2Vm3YyqQzOVkSZbHZwlqGRKepqts6DmlFmXI" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;">
           <div>
             <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Kata Sandi Saat Ini</label>
-            <input type="password" name="current_password" required placeholder="Masukkan kata sandi lama Anda" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+            <input type="password" name="current_password" required maxlength="32" placeholder="Masukkan kata sandi lama Anda" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
           </div>
 
           <div>
             <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Kata Sandi Baru</label>
-            <input type="password" name="password" required minlength="6" placeholder="Minimal 6 karakter" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+            <input type="password" name="password" required minlength="8" maxlength="32" placeholder="Minimal 8, maksimal 32 karakter" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
           </div>
 
           <div>
             <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Konfirmasi Kata Sandi Baru</label>
-            <input type="password" name="password_confirmation" required minlength="6" placeholder="Ketik ulang kata sandi baru" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
+            <input type="password" name="password_confirmation" required minlength="8" maxlength="32" placeholder="Ketik ulang kata sandi baru (8–32 karakter)" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
           </div>
         </div>
 
@@ -2081,7 +2196,7 @@
       <div class="modal-header">
         <div class="modal-title-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span class="modal-title">BENGKEL IT — Informasi &amp; Cek Stok</span>
+          <span class="modal-title">Bengkel IT — Informasi &amp; Cek Stok</span>
         </div>
         <button type="button" class="btn-close-modal" onclick="closeRoomInfoModal()">×</button>
       </div>
@@ -2119,7 +2234,7 @@
           </div>
           <div style="background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 6px; padding: 8px 12px;">
             <div style="font-size: 11.5px; color: #166534; font-weight: 600;">Siap Dipinjam (Ready)</div>
-            <div style="font-size: 16px; font-weight: 800; color: #15803D; margin-top: 2px;">159 <span style="font-size: 12px; font-weight: 500; color: #166534;">Unit</span></div>
+            <div style="font-size: 16px; font-weight: 800; color: #15803D; margin-top: 2px;">158 <span style="font-size: 12px; font-weight: 500; color: #166534;">Unit</span></div>
           </div>
         </div>
 
@@ -2136,7 +2251,6 @@
                 <tr style="background: #F8FAFC; border-bottom: 1.2px solid var(--border-color); color: #475569; font-weight: 800; font-size: 11.5px;">
                   <th style="padding: 10px 12px; width: 110px;">Kode Aset</th>
                   <th style="padding: 10px 12px;">Nama Sarpras</th>
-                  <th style="padding: 10px 12px; width: 160px;">Lokasi Penyimpanan</th>
                   <th style="padding: 10px 12px; text-align: center; width: 110px;">Stok (Total/Ready)</th>
                   <th style="padding: 10px 12px; text-align: center; width: 85px;">Kondisi</th>
                 </tr>
@@ -2149,14 +2263,10 @@
                   <td style="padding: 10px 12px;">
                     <div class="asset-name-title">Arduino UNO</div>
                   </td>
-                  <td style="padding: 10px 12px;">
-                    <div class="rack-label-tag">Lokasi Rak:</div>
-                    <div class="rack-location-title">RAK-BKL-02</div>
-                  </td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <div class="stock-stack">
                       <span class="stock-box-total">Jumlah: 20</span>
-                      <span class="stock-box-ready">Ready: 16</span>
+                      <span class="stock-box-ready">Ready: 15</span>
                     </div>
                   </td>
                   <td style="padding: 10px 12px; text-align: center;">
@@ -2169,10 +2279,6 @@
                   </td>
                   <td style="padding: 10px 12px;">
                     <div class="asset-name-title">Resistor</div>
-                  </td>
-                  <td style="padding: 10px 12px;">
-                    <div class="rack-label-tag">Lokasi Rak:</div>
-                    <div class="rack-location-title">RAK-BKL-01</div>
                   </td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <div class="stock-stack">
@@ -2191,10 +2297,6 @@
                   <td style="padding: 10px 12px;">
                     <div class="asset-name-title">Sensor LDR</div>
                   </td>
-                  <td style="padding: 10px 12px;">
-                    <div class="rack-label-tag">Lokasi Rak:</div>
-                    <div class="rack-location-title">RAK-BKL-01</div>
-                  </td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <div class="stock-stack">
                       <span class="stock-box-total">Jumlah: 30</span>
@@ -2211,10 +2313,6 @@
                   </td>
                   <td style="padding: 10px 12px;">
                     <div class="asset-name-title">Solder</div>
-                  </td>
-                  <td style="padding: 10px 12px;">
-                    <div class="rack-label-tag">Lokasi Rak:</div>
-                    <div class="rack-location-title">RAK-BKL-03</div>
                   </td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <div class="stock-stack">
@@ -2233,10 +2331,6 @@
                   <td style="padding: 10px 12px;">
                     <div class="asset-name-title">Multimeter</div>
                   </td>
-                  <td style="padding: 10px 12px;">
-                    <div class="rack-label-tag">Lokasi Rak:</div>
-                    <div class="rack-location-title">RAK-BKL-03</div>
-                  </td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <div class="stock-stack">
                       <span class="stock-box-total">Jumlah: 10</span>
@@ -2253,10 +2347,6 @@
                   </td>
                   <td style="padding: 10px 12px;">
                     <div class="asset-name-title">Transistor</div>
-                  </td>
-                  <td style="padding: 10px 12px;">
-                    <div class="rack-label-tag">Lokasi Rak:</div>
-                    <div class="rack-location-title">RAK-BKL-01</div>
                   </td>
                   <td style="padding: 10px 12px; text-align: center;">
                     <div class="stock-stack">
@@ -2651,7 +2741,1060 @@
   .sisapras-confirm-ok.danger:hover {
     background: #B91C1C;
   }
+
+  /* ===================================================================== */
+  /* DUKUNGAN VERSI MOBILE & TABLET (BOTTOM NAV + KARTU TABEL + SENTUHAN)  */
+  /* ===================================================================== */
+  .sisapras-mobile-menu-btn,
+  .sisapras-mobile-close-btn,
+  .sisapras-mobile-backdrop,
+  .sisapras-bottom-nav {
+    display: none;
+  }
+
+  .page-header-row > div:last-child > div,
+  .header-actions > div,
+  .header-right > div {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media screen and (max-width: 960px) {
+    body:not(.intro-active) {
+      display: block !important;
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+      height: auto !important;
+    }
+
+    .portal-layout,
+    .app-body {
+      display: block !important;
+      grid-template-columns: 1fr !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      overflow: visible !important;
+      height: auto !important;
+    }
+
+    .workspace,
+    .main-workspace {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      padding: 0 12px calc(84px + env(safe-area-inset-bottom, 0px)) 12px !important;
+      gap: 12px !important;
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+      height: auto !important;
+    }
+
+    .sidebar {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      bottom: 0 !important;
+      width: 265px !important;
+      min-width: 265px !important;
+      max-width: 82vw !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      z-index: 10500 !important;
+      transform: translateX(-105%);
+      transition: transform 0.22s ease;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.35);
+    }
+
+    body.sisapras-sidebar-open {
+      overflow: hidden;
+    }
+
+    body.sisapras-sidebar-open .sidebar {
+      transform: translateX(0);
+    }
+
+    .sisapras-mobile-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 10490;
+    }
+
+    body.sisapras-sidebar-open .sisapras-mobile-backdrop {
+      display: block;
+    }
+
+    .sisapras-mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #08296E;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sisapras-mobile-menu-btn:hover {
+      background: #F8FAFC;
+    }
+
+    .sidebar-brand {
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sisapras-mobile-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .page-header-row,
+    .page-header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 90 !important;
+      background: #FFFFFF !important;
+      border-bottom: 1px solid #CBD5E1 !important;
+      margin: 0 -12px 2px -12px !important;
+      padding: 8px 14px !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+
+    .page-header-row > div:first-child,
+    .page-header .header-left {
+      display: flex !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+    }
+
+    .page-title {
+      font-size: 14.5px !important;
+      white-space: normal !important;
+      line-height: 1.2 !important;
+    }
+
+    .header-divider,
+    .header-divider ~ span,
+    .page-subtitle {
+      display: none !important;
+    }
+
+    .header-actions,
+    .header-right,
+    .page-header-row > div:last-child,
+    .page-header > div:last-child {
+      display: flex !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+      gap: 6px !important;
+    }
+
+    .cart-btn-header,
+    .btn-header-room,
+    .btn-header-mahasiswa,
+    .btn-header-pengelola,
+    .btn-header-admin {
+      height: 34px !important;
+      min-height: 34px !important;
+      padding: 0 11px !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+
+    .user-dropdown-panel,
+    .user-dropdown-menu {
+      max-width: calc(100vw - 24px) !important;
+      right: 0 !important;
+    }
+
+    .sisapras-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      gap: 2px;
+      background: #FFFFFF;
+      border-top: 1px solid #CBD5E1;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px)) 6px;
+    }
+
+    .sisapras-bottom-nav-item {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 3px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #64748B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sisapras-bottom-nav-item svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .sisapras-bottom-nav-label {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sisapras-bottom-nav-item.active {
+      color: #08296E;
+      background: #EFF4FF;
+      font-weight: 700;
+    }
+
+    .sisapras-bottom-nav-badge {
+      position: absolute;
+      top: 2px;
+      right: calc(50% - 19px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ED7411;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 13px;
+      text-align: center;
+      border: 1.5px solid #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sisapras-bottom-nav-badge.badge-bebas {
+      background: #15803D;
+    }
+
+    .sisapras-toast-stack {
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+      right: 12px !important;
+      left: 12px !important;
+      max-width: none !important;
+    }
+
+    .metrics-grid,
+    .quick-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
+
+    .welcome-banner {
+      padding: 16px 18px !important;
+      min-height: auto !important;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .toolbar-row,
+    .toolbar-left,
+    .controls-left,
+    .catalog-toolbar-panel,
+    .status-toolbar-panel,
+    .toolbar-card,
+    .filter-controls-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+
+    .catalog-toolbar-panel,
+    .status-toolbar-panel,
+    .toolbar-card,
+    .filter-controls-row {
+      padding: 12px 14px !important;
+    }
+
+    .toolbar-right {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch !important;
+    }
+
+    .toolbar-meta-badge {
+      text-align: center;
+    }
+
+    .toolbar-search-form,
+    .catalog-search-box,
+    .status-search-box {
+      max-width: 100% !important;
+      width: 100% !important;
+      flex: 1 1 100% !important;
+    }
+
+    .search-input-box input,
+    .catalog-search-input,
+    .status-search-input {
+      min-height: 40px !important;
+      font-size: 13px !important;
+    }
+
+    .pill-select-wrap,
+    .pill-filter-select,
+    .select-pill {
+      width: 100% !important;
+      min-height: 40px !important;
+      font-size: 12.5px !important;
+    }
+
+    .unit-pills-group,
+    .status-filter-pills,
+    .filter-btn-group,
+    .table-filter-group {
+      width: 100%;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+
+    .filter-btn,
+    .unit-pill-btn,
+    .tab-pill,
+    .tbl-filter-btn {
+      min-height: 36px;
+      padding: 6px 12px !important;
+      font-size: 11.5px !important;
+    }
+
+    .btn-add-primary,
+    .btn-search-action {
+      min-height: 40px !important;
+      font-size: 12.5px !important;
+    }
+
+    .btn-add-primary {
+      width: 100%;
+      justify-content: center !important;
+    }
+
+    .table-header-bar,
+    .table-caption-bar {
+      padding: 12px 14px !important;
+      gap: 8px !important;
+      flex-wrap: wrap !important;
+    }
+
+    .table-header-bar a[style*="margin-left:auto"],
+    .table-header-bar a[style*="margin-left: auto"] {
+      margin-left: 0 !important;
+      flex-basis: 100%;
+    }
+
+    /* UBAH TABEL DATA PORTAL MENJADI KARTU RAPI DI HP */
+    .table-card,
+    .table-section,
+    .table-container-card,
+    .table-section > div,
+    .table-container-card > div,
+    .table-card > div[style*="overflow-x"] {
+      overflow: visible !important;
+    }
+
+    table.sisapras-card-table {
+      display: block !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      border-collapse: separate !important;
+    }
+
+    table.sisapras-card-table thead {
+      display: none !important;
+    }
+
+    table.sisapras-card-table tbody {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      padding: 8px !important;
+      background: #F8FAFC !important;
+    }
+
+    table.sisapras-card-table tbody tr {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px 10px !important;
+      background: #FFFFFF !important;
+      border: 1px solid #CBD5E1 !important;
+      border-radius: 10px !important;
+      padding: 11px 13px !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    table.sisapras-card-table tbody tr.row-striped td {
+      background: transparent !important;
+    }
+
+    table.sisapras-card-table tbody tr.sisapras-mobile-empty-row {
+      display: block !important;
+    }
+
+    table.sisapras-card-table tbody td {
+      display: block !important;
+      width: auto !important;
+      min-width: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      text-align: left !important;
+      font-size: 12.5px !important;
+      overflow-wrap: anywhere;
+    }
+
+    table.sisapras-card-table tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: none;
+      letter-spacing: 0.1px;
+      margin-bottom: 3px;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-empty-cell {
+      text-align: center !important;
+      padding: 18px 8px !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-empty-cell::before {
+      display: none !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-wide-cell {
+      grid-column: 1 / -1 !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-status-cell > div,
+    table.sisapras-card-table .stock-stack {
+      align-items: flex-start !important;
+      text-align: left !important;
+      white-space: normal !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell {
+      grid-column: 1 / -1 !important;
+      padding-top: 10px !important;
+      margin-top: 2px !important;
+      border-top: 1px dashed #E2E8F0 !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell::before {
+      display: none !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .btn-action-dots {
+      display: none !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .action-dropdown-wrap {
+      width: 100%;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .action-dropdown-menu {
+      position: static !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      animation: none !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .action-menu-divider {
+      display: none !important;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .action-dropdown-menu > form {
+      flex: 1 1 130px;
+      display: flex;
+      margin: 0;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .action-menu-item {
+      flex: 1 1 115px;
+      justify-content: center;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .action-menu-item.action-menu-success {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+      color: #15803D;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .action-menu-item.action-menu-danger {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #DC2626;
+    }
+
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .btn-detail,
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .btn-verify-action,
+    table.sisapras-card-table tbody td.sisapras-mobile-actions-cell .btn-cancel-item {
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  @media screen and (max-width: 640px) {
+    .compare-photo-row {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+
+    .card-panel {
+      padding: 14px !important;
+    }
+
+    #selectedItemBox [style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+
+    .modal-overlay {
+      padding: 0 !important;
+      align-items: flex-end !important;
+    }
+
+    .modal-dialog,
+    .modal-card {
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 92vh !important;
+      border-radius: 14px 14px 0 0 !important;
+      margin: 0 !important;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer,
+    .modal-foot {
+      padding: 12px 14px !important;
+    }
+
+    .modal-footer,
+    .modal-foot {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .modal-footer > button,
+    .modal-footer > a,
+    .modal-foot > button,
+    .modal-foot > a {
+      flex: 1 1 auto;
+      min-height: 40px;
+      justify-content: center;
+    }
+
+    .detail-grid,
+    .detail-info-grid,
+    .form-row,
+    .form-row-2col,
+    .modal-grid-top,
+    .modal-form-grid,
+    .modal-overlay [style*="grid-template-columns: 1fr 1fr"],
+    .modal-overlay [style*="grid-template-columns: repeat(3"] {
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+    }
+
+    .modal-overlay [style*="grid-template-columns: repeat(4"] {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 8px !important;
+    }
+
+    #modalRoomInfo .modal-body > div:last-child > div:first-child {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    #stokSearchInput {
+      width: 100% !important;
+      min-height: 38px !important;
+    }
+
+    .sisapras-stok-wrap {
+      overflow: visible !important;
+      border: none !important;
+      background: transparent !important;
+    }
+
+    .btn-green-pinjam,
+    .btn-submit-return,
+    .btn-action-bebas {
+      min-height: 42px;
+      font-size: 12.5px !important;
+    }
+
+    .cart-figma-item {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .sisapras-pagination-bar {
+      justify-content: center !important;
+      padding: 10px 12px !important;
+      gap: 8px !important;
+    }
+
+    .bebas-progress-card,
+    .final-status-card {
+      padding: 16px 14px !important;
+    }
+  }
+
+  @media screen and (max-width: 520px) {
+    .quick-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    .condition-options-group {
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+    }
+
+    .condition-radio-label {
+      flex-direction: row !important;
+      justify-content: flex-start !important;
+      text-align: left !important;
+      min-height: 44px;
+      padding: 10px 12px !important;
+      font-size: 12px !important;
+      gap: 10px !important;
+    }
+
+    .metric-card {
+      padding: 14px 10px !important;
+    }
+
+    .m-num {
+      font-size: 26px !important;
+    }
+
+    .sisapras-confirm-foot {
+      flex-wrap: wrap;
+    }
+
+    .sisapras-confirm-cancel,
+    .sisapras-confirm-ok {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+  }
+
+  /* =========================================================================
+     TAB RIWAYAT LOGIN SAYA DI DALAM MODAL PROFIL (#modalProfile)
+     ========================================================================= */
+  .sisapras-profile-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 20px 0 20px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .sisapras-profile-tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    color: #64748B;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    position: relative;
+    bottom: -1px;
+    transition: all 0.15s ease;
+  }
+
+  .sisapras-profile-tab-btn:hover {
+    color: #08296E;
+    background: #EFF6FF;
+  }
+
+  .sisapras-profile-tab-btn.active {
+    background: #FFFFFF;
+    color: #08296E;
+    border-color: #E2E8F0;
+    border-bottom-color: #FFFFFF;
+  }
+
+  .sisapras-lh-pane {
+    display: none;
+    padding: 16px 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #FFFFFF;
+  }
+
+  .sisapras-lh-pane.active {
+    display: block;
+  }
+
+  .sisapras-lh-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .sisapras-lh-note {
+    font-size: 11.5px;
+    color: #64748B;
+    line-height: 1.45;
+  }
+
+  .sisapras-lh-refresh {
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #08296E;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .sisapras-lh-refresh:hover {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+  }
+
+  .sisapras-lh-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sisapras-lh-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sisapras-lh-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sisapras-lh-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  .sisapras-lh-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+
+  .sisapras-lh-badge.st-berhasil { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+  .sisapras-lh-badge.st-gagal { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+  .sisapras-lh-badge.st-terkunci { background: #FFF1F2; color: #9F1239; border-color: #FECDD3; }
+  .sisapras-lh-badge.st-menunggu_acc { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+  .sisapras-lh-badge.st-nonaktif,
+  .sisapras-lh-badge.st-ditolak { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+
+  .sisapras-lh-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 11.5px;
+    color: #475569;
+  }
+
+  .sisapras-lh-sub {
+    font-size: 11px;
+    color: #64748B;
+  }
+
+  .sisapras-lh-empty {
+    text-align: center;
+    padding: 26px 14px;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    color: #64748B;
+    font-size: 12px;
+  }
+
+  .sisapras-lh-footer {
+    display: none;
+    justify-content: flex-end;
+    padding: 12px 20px;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .sisapras-lh-footer.active {
+    display: flex;
+  }
+
+  @media screen and (max-width: 640px) {
+    .sisapras-profile-tabs {
+      padding: 8px 14px 0 14px;
+    }
+    .sisapras-lh-pane {
+      padding: 12px 14px;
+      max-height: 60vh;
+    }
+    .sisapras-lh-footer {
+      padding: 10px 14px;
+    }
+  }
+
+  /* ===================================================================== */
+  /* PENYELARASAN ANGKA TENGAH, NORMALISASI KAPITAL, & FEEDBACK LOADING    */
+  /* ===================================================================== */
+  .input-counter,
+  .stepper-val,
+  .btn-counter,
+  .btn-stepper {
+    font-variant-numeric: tabular-nums;
+    text-align: center !important;
+    box-sizing: border-box;
+  }
+  .input-counter {
+    appearance: textfield;
+    -moz-appearance: textfield;
+    padding: 0 !important;
+    line-height: 26px;
+  }
+  .input-counter::-webkit-outer-spin-button,
+  .input-counter::-webkit-inner-spin-button,
+  .qty-counter-row input[type="number"]::-webkit-outer-spin-button,
+  .qty-counter-row input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .btn-counter,
+  .btn-stepper {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-counter:active:not(:disabled),
+  .btn-stepper:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+  .stepper-val {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 4px !important;
+    line-height: 1 !important;
+  }
+  .nav-badge-count,
+  .unit-pill-count,
+  .filter-pill-count,
+  .cart-qty-badge,
+  .badge-sidebar {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1 !important;
+  }
+
+  .nav-header-label,
+  .portal-role-tag,
+  .reg-tag,
+  .status-tag,
+  .cart-figma-box-title,
+  .verified-user-title,
+  .table-caption,
+  .table-caption-title,
+  .card-col-title,
+  .note-bubble-title,
+  .eval-section-title,
+  .laboran-report-title,
+  .badge-status-box,
+  .badge-lab-status,
+  .rack-label-tag,
+  .condition-badge,
+  .role-badge,
+  .modal-title-text,
+  .detail-card-title,
+  .form-label-sm,
+  .approval-table th,
+  .data-table thead th,
+  .btn-orange-pinjam,
+  .btn-green-pinjam,
+  .btn-submit-figma-orange,
+  .btn-submit-main,
+  .btn-submit {
+    text-transform: none !important;
+  }
+
+  .sisapras-top-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 20000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    background: rgba(8, 41, 110, 0.12);
+    overflow: hidden;
+  }
+  .sisapras-top-loader.active {
+    opacity: 1;
+  }
+  .sisapras-top-loader-bar {
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, #08296E, #ED7411);
+    border-radius: 0 3px 3px 0;
+    animation: sisaprasProgressSlide 1.05s ease-in-out infinite;
+  }
+  @keyframes sisaprasProgressSlide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(320%); }
+  }
+  @keyframes sisaprasSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .sisapras-btn-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    animation: sisaprasSpin 0.65s linear infinite;
+    flex-shrink: 0;
+  }
+  .sisapras-btn-loading {
+    opacity: 0.88 !important;
+    cursor: wait !important;
+    pointer-events: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+  }
+  .sisapras-region-loading {
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+  }
+  .sisapras-search-spinner {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    margin-top: -6.5px;
+    width: 13px;
+    height: 13px;
+    border: 2px solid #94A3B8;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: sisaprasSpin 0.65s linear infinite;
+    pointer-events: none;
+    display: none;
+    z-index: 4;
+  }
+  .sisapras-searching .sisapras-search-spinner {
+    display: inline-block;
+  }
 </style>
+
+<div id="sisaprasTopLoader" class="sisapras-top-loader" aria-hidden="true"><div class="sisapras-top-loader-bar"></div></div>
+
+<div id="sisaprasMobileBackdrop" class="sisapras-mobile-backdrop" aria-hidden="true"></div>
 
 <div id="sisaprasToastStack" class="sisapras-toast-stack" aria-live="polite"></div>
 
@@ -2674,6 +3817,67 @@
 <script>
   (function() {
     let pendingConfirmAction = null;
+    const loadingButtons = [];
+    let activeProgressCount = 0;
+
+    window.sisaprasStartProgress = function() {
+      activeProgressCount++;
+      const bar = document.getElementById('sisaprasTopLoader');
+      if (bar) bar.classList.add('active');
+    };
+
+    window.sisaprasStopProgress = function(force) {
+      activeProgressCount = force ? 0 : Math.max(0, activeProgressCount - 1);
+      if (activeProgressCount === 0) {
+        const bar = document.getElementById('sisaprasTopLoader');
+        if (bar) bar.classList.remove('active');
+      }
+    };
+
+    window.sisaprasSetButtonLoading = function(btn, label) {
+      if (!btn || btn.dataset.sisaprasLoading === '1') return;
+      if (btn.tagName === 'INPUT') {
+        btn.dataset.origVal = btn.value;
+        btn.value = label || 'Memproses...';
+      } else {
+        btn.dataset.origHtml = btn.innerHTML;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = label || 'Memproses...';
+        btn.innerHTML = '<span class="sisapras-btn-spinner" aria-hidden="true"></span>';
+        btn.appendChild(textSpan);
+      }
+      btn.dataset.sisaprasLoading = '1';
+      btn.dataset.origDisabled = btn.disabled ? '1' : '0';
+      btn.disabled = true;
+      btn.classList.add('sisapras-btn-loading');
+      loadingButtons.push(btn);
+    };
+
+    window.sisaprasResetButtons = function() {
+      while (loadingButtons.length) {
+        const btn = loadingButtons.pop();
+        if (!btn) continue;
+        if (btn.tagName === 'INPUT') {
+          if (btn.dataset.origVal !== undefined) btn.value = btn.dataset.origVal;
+        } else if (btn.dataset.origHtml !== undefined) {
+          btn.innerHTML = btn.dataset.origHtml;
+        }
+        btn.disabled = btn.dataset.origDisabled === '1';
+        btn.classList.remove('sisapras-btn-loading');
+        delete btn.dataset.sisaprasLoading;
+      }
+      document.querySelectorAll('form[data-submitting="1"]').forEach(function(f) {
+        delete f.dataset.submitting;
+      });
+      document.querySelectorAll('[style*="opacity: 0.72"]').forEach(function(a) {
+        a.style.opacity = '';
+      });
+    };
+
+    window.addEventListener('pageshow', function() {
+      window.sisaprasStopProgress(true);
+      window.sisaprasResetButtons();
+    });
 
     window.showSystemToast = function(message, type) {
       type = type || 'info';
@@ -2715,6 +3919,9 @@
       const okBtn = document.getElementById('sisaprasConfirmOkBtn');
       if (!overlay) return;
 
+      okBtn.disabled = false;
+      okBtn.classList.remove('sisapras-btn-loading');
+      delete okBtn.dataset.sisaprasLoading;
       titleEl.textContent = (opts && opts.title) ? opts.title : 'Konfirmasi Tindakan';
       msgEl.textContent = (opts && opts.message) ? opts.message : 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
       okBtn.textContent = (opts && opts.confirmText) ? opts.confirmText : 'Ya, Lanjutkan';
@@ -2743,6 +3950,9 @@
         danger: isDanger !== false,
         onConfirm: function() {
           form.dataset.confirmed = '1';
+          const submitBtn = form.querySelector('button[type="submit"]:not(:disabled), input[type="submit"]:not(:disabled)');
+          if (submitBtn) window.sisaprasSetButtonLoading(submitBtn, 'Memproses...');
+          window.sisaprasStartProgress();
           form.submit();
         }
       });
@@ -2771,6 +3981,50 @@
         }
       });
 
+      // Umpan balik loading otomatis saat pengiriman formulir & navigasi tautan
+      document.addEventListener('submit', function(e) {
+        if (e.defaultPrevented) return;
+        const form = e.target;
+        if (!form || form.tagName !== 'FORM') return;
+        const method = (form.getAttribute('method') || 'GET').toUpperCase();
+        if (method === 'GET' || form.dataset.noLoading === '1') return;
+        if (form.dataset.submitting === '1') {
+          e.preventDefault();
+          return;
+        }
+        form.dataset.submitting = '1';
+
+        const submitBtn = e.submitter || form.querySelector('button[type="submit"]:not(:disabled), button:not([type]):not(:disabled), input[type="submit"]:not(:disabled)');
+        if (submitBtn) {
+          const customLabel = submitBtn.getAttribute('data-loading-text');
+          const rawText = (submitBtn.textContent || submitBtn.value || '').trim().toLowerCase();
+          let loadingLabel = customLabel || 'Memproses...';
+          if (!customLabel) {
+            if (rawText.indexOf('masuk') !== -1) loadingLabel = 'Memeriksa akun...';
+            else if (rawText.indexOf('kirim') !== -1) loadingLabel = 'Mengirim...';
+            else if (rawText.indexOf('simpan') !== -1 || rawText.indexOf('perbarui') !== -1) loadingLabel = 'Menyimpan...';
+            else if (rawText.indexOf('ajukan') !== -1 || rawText.indexOf('daftar') !== -1) loadingLabel = 'Mengajukan...';
+            else if (rawText.indexOf('hapus') !== -1) loadingLabel = 'Menghapus...';
+            else if (rawText.indexOf('keluar') !== -1) loadingLabel = 'Keluar...';
+          }
+          window.sisaprasSetButtonLoading(submitBtn, loadingLabel);
+        }
+        window.sisaprasStartProgress();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = e.target && typeof e.target.closest === 'function' ? e.target.closest('a[href]') : null;
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
+        if (link.closest('.intro-stage') || link.classList.contains('nav-brand')) return;
+        if (link.matches('.nav-item, .unit-pill-btn, .filter-pill-btn, .tab-pill, .filter-btn, .sisapras-pagination-bar a, .nav-portal-link, .btn-register-outline')) {
+          link.style.opacity = '0.72';
+          window.sisaprasStartProgress();
+        }
+      });
+
       // Auto-dismiss flash alerts setelah 5 detik (kecuali validasi list panjang)
       document.querySelectorAll('.alert-banner, .alert-success-banner, .alert-danger-banner').forEach(function(el) {
         if (el.querySelector('ul')) return; // Biarkan daftar error validasi tetap terbaca
@@ -2782,52 +4036,650 @@
           }, 260);
         }, 5000);
       });
+
+      
+      // Live search otomatis saat mengetik (dengan indikator loading)
+      (function initLiveSearch() {
+        const searchInputs = document.querySelectorAll('form[method="GET"] input[name="search"], form[method="get"] input[name="search"]');
+        if (!searchInputs.length || typeof window.fetch !== 'function' || typeof window.DOMParser !== 'function') {
+          return;
+        }
+
+        searchInputs.forEach(function(input) {
+          const form = input.closest('form');
+          if (!form) return;
+
+          const wrap = input.parentElement;
+          let searchSpinner = null;
+          if (wrap) {
+            if (window.getComputedStyle(wrap).position === 'static') {
+              wrap.style.position = 'relative';
+            }
+            searchSpinner = wrap.querySelector('.sisapras-search-spinner');
+            if (!searchSpinner) {
+              searchSpinner = document.createElement('span');
+              searchSpinner.className = 'sisapras-search-spinner';
+              searchSpinner.setAttribute('aria-hidden', 'true');
+              if (wrap.querySelector('.btn-clear-search, a[title*="Hapus"]')) {
+                searchSpinner.style.right = '34px';
+              }
+              wrap.appendChild(searchSpinner);
+            }
+          }
+
+          let debounceTimer = null;
+          let activeController = null;
+          let lastQueryUrl = null;
+
+          function setSearchLoading(isLoading) {
+            if (wrap) wrap.classList.toggle('sisapras-searching', isLoading);
+            document.querySelectorAll('.table-card, .cards-grid, .table-container-card').forEach(function(region) {
+              region.classList.toggle('sisapras-region-loading', isLoading);
+            });
+          }
+
+          function syncFilterLinks(searchVal) {
+            document.querySelectorAll('.unit-pill-btn, .filter-pill-btn, .tab-pill, .filter-btn').forEach(function(link) {
+              if (!link.href) return;
+              try {
+                const u = new URL(link.href, window.location.origin);
+                if (searchVal.trim() !== '') {
+                  u.searchParams.set('search', searchVal);
+                } else {
+                  u.searchParams.delete('search');
+                }
+                u.searchParams.delete('page');
+                link.href = u.toString();
+              } catch (err) {}
+            });
+          }
+
+          function buildTargetUrl() {
+            const action = form.getAttribute('action') || window.location.pathname;
+            const url = new URL(action, window.location.origin);
+            const fd = new FormData(form);
+            fd.forEach(function(val, key) {
+              const str = String(val);
+              if (key === 'search' && str.trim() === '') return;
+              url.searchParams.set(key, str);
+            });
+            url.searchParams.delete('page');
+            return url.toString();
+          }
+
+          function swapFragment(selector, newDoc) {
+            const curEl = document.querySelector(selector);
+            const nextEl = newDoc.querySelector(selector);
+            if (curEl && nextEl) {
+              curEl.replaceWith(document.importNode(nextEl, true));
+              return true;
+            }
+            return false;
+          }
+
+          function runLiveFetch() {
+            const targetUrl = buildTargetUrl();
+            if (targetUrl === lastQueryUrl) return;
+            lastQueryUrl = targetUrl;
+
+            if (activeController) {
+              activeController.abort();
+            }
+            const thisController = new AbortController();
+            activeController = thisController;
+
+            setSearchLoading(true);
+            window.sisaprasStartProgress();
+
+            fetch(targetUrl, {
+              headers: { 'X-Requested-With': 'XMLHttpRequest' },
+              signal: thisController.signal
+            })
+              .then(function(res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+              })
+              .then(function(html) {
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+
+                swapFragment('.table-card', doc);
+                swapFragment('.cards-grid', doc);
+                swapFragment('.table-container-card', doc);
+                swapFragment('.toolbar-meta-badge', doc);
+
+                const oldPager = document.querySelector('.sisapras-pagination-bar');
+                const nextPager = doc.querySelector('.sisapras-pagination-bar');
+                if (oldPager && nextPager) {
+                  oldPager.replaceWith(document.importNode(nextPager, true));
+                } else if (oldPager && !nextPager) {
+                  oldPager.remove();
+                } else if (!oldPager && nextPager) {
+                  const anchor = document.querySelector('.table-card, .cards-grid, .table-container-card');
+                  if (anchor && anchor.parentNode) {
+                    anchor.parentNode.insertBefore(document.importNode(nextPager, true), anchor.nextSibling);
+                  }
+                }
+
+                syncFilterLinks(input.value);
+                if (typeof window.sisaprasEnhanceMobileTables === 'function') {
+                  window.sisaprasEnhanceMobileTables();
+                }
+                window.history.replaceState({}, '', targetUrl);
+              })
+              .catch(function(err) {
+                if (err && err.name === 'AbortError') return;
+                lastQueryUrl = null;
+              })
+              .finally(function() {
+                window.sisaprasStopProgress();
+                if (activeController === thisController) {
+                  activeController = null;
+                  setSearchLoading(false);
+                }
+              });
+          }
+
+          input.addEventListener('input', function(e) {
+            if (e && e.isComposing) return;
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(runLiveFetch, 200);
+          });
+
+          form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearTimeout(debounceTimer);
+            runLiveFetch();
+          });
+
+          const clearBtn = form.querySelector('.btn-clear-search, a[title*="Hapus"]');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', function(e) {
+              e.preventDefault();
+              input.value = '';
+              clearTimeout(debounceTimer);
+              runLiveFetch();
+              input.focus();
+            });
+          }
+        });
+      })();
+
+      // Navigasi drawer mobile otomatis di seluruh halaman portal
+      (function initMobileSidebarDrawer() {
+        const sidebar = document.querySelector('.sidebar');
+        const headerContainer = document.querySelector('.page-header-row > div:first-child, .page-header .header-left');
+        const backdrop = document.getElementById('sisaprasMobileBackdrop');
+        if (!sidebar || !headerContainer) return;
+
+        let menuBtn = headerContainer.querySelector('.sisapras-mobile-menu-btn');
+
+        function syncExpanded() {
+          if (menuBtn) {
+            menuBtn.setAttribute('aria-expanded', document.body.classList.contains('sisapras-sidebar-open') ? 'true' : 'false');
+          }
+        }
+
+        function closeDrawer() {
+          document.body.classList.remove('sisapras-sidebar-open');
+          syncExpanded();
+        }
+
+        function toggleDrawer(e) {
+          if (e) e.stopPropagation();
+          document.body.classList.toggle('sisapras-sidebar-open');
+          syncExpanded();
+        }
+
+        if (!menuBtn) {
+          menuBtn = document.createElement('button');
+          menuBtn.type = 'button';
+          menuBtn.className = 'sisapras-mobile-menu-btn';
+          menuBtn.setAttribute('aria-label', 'Buka Menu Navigasi');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+          menuBtn.addEventListener('click', toggleDrawer);
+          headerContainer.insertBefore(menuBtn, headerContainer.firstChild);
+        }
+
+        const brand = sidebar.querySelector('.sidebar-brand');
+        if (brand && !brand.querySelector('.sisapras-mobile-close-btn')) {
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'sisapras-mobile-close-btn';
+          closeBtn.setAttribute('aria-label', 'Tutup Menu');
+          closeBtn.textContent = '×';
+          closeBtn.addEventListener('click', closeDrawer);
+          brand.appendChild(closeBtn);
+        }
+
+        if (backdrop) {
+          backdrop.addEventListener('click', closeDrawer);
+        }
+
+        sidebar.querySelectorAll('a[href]').forEach(function(link) {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 960) closeDrawer();
+          });
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && document.body.classList.contains('sisapras-sidebar-open')) {
+            closeDrawer();
+          }
+        });
+
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 960 && document.body.classList.contains('sisapras-sidebar-open')) {
+            closeDrawer();
+          }
+        });
+      })();
+
+      // Konversi tabel data menjadi kartu rapi saat tampilan mobile (<= 768px)
+      window.sisaprasEnhanceMobileTables = function() {
+        document.querySelectorAll('table.custom-table, table.approval-table, table.data-table, table#stokTable').forEach(function(table) {
+          if (typeof table.closest === 'function' && table.closest('.modal-overlay') && table.id !== 'stokTable') return;
+          if (table.classList.contains('official-meta-table') || table.classList.contains('official-unit-table')) return;
+
+          if (table.id === 'stokTable' && table.parentElement) {
+            table.parentElement.classList.add('sisapras-stok-wrap');
+          }
+
+          table.classList.add('sisapras-card-table');
+
+          const headers = [];
+          table.querySelectorAll('thead th').forEach(function(th) {
+            headers.push(String(th.textContent || '').replace(/\s+/g, ' ').trim());
+          });
+
+          const rows = table.querySelectorAll('tbody tr');
+          rows.forEach(function(tr) {
+            const cells = tr.querySelectorAll('td');
+            if (!cells.length) return;
+
+            let hasColspan = false;
+            cells.forEach(function(td) {
+              if (td.getAttribute && td.getAttribute('colspan')) {
+                hasColspan = true;
+                td.classList.add('sisapras-mobile-empty-cell');
+              }
+            });
+            if (hasColspan) {
+              tr.classList.add('sisapras-mobile-empty-row');
+              return;
+            }
+
+            cells.forEach(function(td, idx) {
+              const label = headers[idx] || '';
+              if (label && !td.getAttribute('data-label')) {
+                td.setAttribute('data-label', label);
+              }
+
+              const lower = label.toLowerCase();
+              const isActionCol =
+                lower.indexOf('tindakan') !== -1 ||
+                lower.indexOf('aksi') !== -1 ||
+                Boolean(td.querySelector('.action-dropdown-wrap, .btn-detail, .btn-verify-action, .btn-cancel-item'));
+
+              if (isActionCol) {
+                td.classList.add('sisapras-mobile-actions-cell');
+                return;
+              }
+
+              const isStatusCol =
+                lower.indexOf('status') !== -1 ||
+                lower.indexOf('kondisi') !== -1;
+
+              if (isStatusCol) {
+                td.classList.add('sisapras-mobile-status-cell');
+              }
+
+              const isWideCol =
+                lower.indexOf('barang') !== -1 ||
+                lower.indexOf('fasilitas') !== -1 ||
+                lower.indexOf('sarpras') !== -1 ||
+                lower.indexOf('identitas') !== -1 ||
+                lower.indexOf('mahasiswa') !== -1 ||
+                lower.indexOf('status 3 ruangan') !== -1 ||
+                lower.indexOf('dosen') !== -1 ||
+                lower.indexOf('penanggung jawab') !== -1 ||
+                lower.indexOf('lokasi') !== -1 ||
+                lower.indexOf('catatan') !== -1 ||
+                lower.indexOf('nama lengkap') !== -1 ||
+                Boolean(td.querySelector('.room-status-stack, .mhs-name'));
+
+              if (isWideCol) {
+                td.classList.add('sisapras-mobile-wide-cell');
+              }
+            });
+          });
+        });
+      };
+      window.sisaprasEnhanceMobileTables();
+
+      // Navigasi bawah (bottom navigation bar) versi mobile untuk seluruh peran
+      (function initMobileBottomNav() {
+        const sidebar = document.querySelector('.sidebar');
+        if (!sidebar || document.getElementById('sisaprasBottomNav')) return;
+
+        const navLinks = sidebar.querySelectorAll('.sidebar-nav a.nav-item');
+        if (!navLinks.length) return;
+
+        const shortLabelMap = {
+          'Dashboard': 'Beranda',
+          'Peminjaman': 'Pinjam',
+          'Pengembalian': 'Kembali',
+          'Status Pinjam': 'Status',
+          'Bebas Sarpras': 'Bebas',
+          'Persetujuan Pinjam': 'Setujui',
+          'Riwayat Keputusan': 'Riwayat',
+          'Verifikasi Pengembalian': 'Kembali',
+          'Verifikasi Bebas Pinjam': 'Bebas',
+          'Cek Stok': 'Stok',
+          'Alat dan Bahan': 'Sarpras',
+          'Data Ruang & Lokasi': 'Ruangan',
+          'Akun & Monitoring': 'Akun',
+          'Manajemen Akun User': 'Akun'
+        };
+
+        const bottomNav = document.createElement('nav');
+        bottomNav.id = 'sisaprasBottomNav';
+        bottomNav.className = 'sisapras-bottom-nav';
+        bottomNav.setAttribute('aria-label', 'Navigasi Mobile');
+
+        let count = 0;
+        navLinks.forEach(function(origLink) {
+          if (count >= 5) return;
+          count++;
+
+          const href = origLink.getAttribute('href') || '#';
+          const spanEl = origLink.querySelector('.nav-left-part span, span');
+          const rawLabel = spanEl ? String(spanEl.textContent || '').replace(/\s+/g, ' ').trim() : 'Menu';
+          const shortLabel = shortLabelMap[rawLabel] || rawLabel;
+
+          const tab = document.createElement('a');
+          tab.className = 'sisapras-bottom-nav-item' + (origLink.classList.contains('active') ? ' active' : '');
+          tab.setAttribute('href', href);
+          tab.setAttribute('title', rawLabel);
+          if (origLink.classList.contains('active')) {
+            tab.setAttribute('aria-current', 'page');
+          }
+
+          const origSvg = origLink.querySelector('svg');
+          if (origSvg && typeof origSvg.cloneNode === 'function') {
+            const svgClone = origSvg.cloneNode(true);
+            svgClone.removeAttribute('style');
+            tab.appendChild(svgClone);
+          }
+
+          const badgeEl = origLink.querySelector('.nav-badge-count');
+          if (badgeEl) {
+            const badgeText = String(badgeEl.textContent || '').trim();
+            if (badgeText !== '') {
+              const badge = document.createElement('span');
+              badge.className = 'sisapras-bottom-nav-badge' + (badgeText.toLowerCase() === 'bebas' ? ' badge-bebas' : '');
+              badge.textContent = badgeText.toLowerCase() === 'bebas' ? '✓' : badgeText;
+              tab.appendChild(badge);
+            }
+          }
+
+          const lbl = document.createElement('span');
+          lbl.className = 'sisapras-bottom-nav-label';
+          lbl.textContent = shortLabel;
+          tab.appendChild(lbl);
+
+          if (href.indexOf('javascript:') === 0 || href === '#') {
+            tab.addEventListener('click', function(e) {
+              e.preventDefault();
+              origLink.click();
+            });
+          }
+
+          bottomNav.appendChild(tab);
+        });
+
+        document.body.appendChild(bottomNav);
+      })();
+
+      // Monitoring Riwayat Login Mandiri di dalam Modal Kelola Akun (#modalProfile)
+      (function initProfileLoginHistoryTabs() {
+        const modal = document.getElementById('modalProfile');
+        if (!modal || modal.dataset.lhInit === '1') return;
+
+        const container = modal.querySelector('.modal-dialog, .modal-card');
+        const header = container ? container.querySelector('.modal-header') : null;
+        const form = container ? container.querySelector('form') : null;
+        if (!container || !header || !form) return;
+
+        modal.dataset.lhInit = '1';
+
+        const tabBar = document.createElement('div');
+        tabBar.className = 'sisapras-profile-tabs';
+        tabBar.setAttribute('role', 'tablist');
+
+        const tabProfilBtn = document.createElement('button');
+        tabProfilBtn.type = 'button';
+        tabProfilBtn.className = 'sisapras-profile-tab-btn active';
+        tabProfilBtn.textContent = 'Data Profil';
+        tabProfilBtn.setAttribute('data-profile-tab', 'profil');
+
+        const tabHistoryBtn = document.createElement('button');
+        tabHistoryBtn.type = 'button';
+        tabHistoryBtn.className = 'sisapras-profile-tab-btn';
+        tabHistoryBtn.textContent = 'Riwayat Login Saya';
+        tabHistoryBtn.setAttribute('data-profile-tab', 'history');
+
+        tabBar.appendChild(tabProfilBtn);
+        tabBar.appendChild(tabHistoryBtn);
+
+        const historyPane = document.createElement('div');
+        historyPane.id = 'sisaprasLoginHistoryPane';
+        historyPane.className = 'sisapras-lh-pane';
+        historyPane.innerHTML =
+          '<div class="sisapras-lh-toolbar">' +
+            '<div class="sisapras-lh-note" id="sisaprasLhNote">Riwayat aktivitas masuk akun Anda.</div>' +
+            '<button type="button" class="sisapras-lh-refresh" id="sisaprasLhRefreshBtn">Muat Ulang</button>' +
+          '</div>' +
+          '<div id="sisaprasLhList" class="sisapras-lh-list"><div class="sisapras-lh-empty">Memuat riwayat login...</div></div>';
+
+        const historyFooter = document.createElement('div');
+        historyFooter.className = 'sisapras-lh-footer';
+        const closeHistoryBtn = document.createElement('button');
+        closeHistoryBtn.type = 'button';
+        closeHistoryBtn.className = 'sisapras-lh-refresh';
+        closeHistoryBtn.style.padding = '8px 16px';
+        closeHistoryBtn.textContent = 'Tutup';
+        closeHistoryBtn.addEventListener('click', function() {
+          if (typeof window.closeProfileModal === 'function') {
+            window.closeProfileModal();
+          } else if (typeof window.closeModal === 'function') {
+            window.closeModal('modalProfile');
+          } else {
+            modal.classList.remove('active');
+          }
+        });
+        historyFooter.appendChild(closeHistoryBtn);
+
+        header.insertAdjacentElement('afterend', tabBar);
+        form.insertAdjacentElement('afterend', historyPane);
+        historyPane.insertAdjacentElement('afterend', historyFooter);
+
+        let loadedOnce = false;
+
+        function renderHistoryItems(items) {
+          const listEl = document.getElementById('sisaprasLhList');
+          const noteEl = document.getElementById('sisaprasLhNote');
+          if (!listEl) return;
+          listEl.innerHTML = '';
+
+          if (!items || !items.length) {
+            if (noteEl) noteEl.textContent = 'Belum ada aktivitas login tercatat.';
+            const empty = document.createElement('div');
+            empty.className = 'sisapras-lh-empty';
+            empty.textContent = 'Belum ada catatan riwayat login pada akun Anda.';
+            listEl.appendChild(empty);
+            return;
+          }
+
+          if (noteEl) {
+            noteEl.textContent = 'Menampilkan ' + items.length + ' aktivitas login terakhir.';
+          }
+
+          items.forEach(function(item) {
+            const card = document.createElement('div');
+            card.className = 'sisapras-lh-card';
+
+            const top = document.createElement('div');
+            top.className = 'sisapras-lh-top';
+
+            const timeEl = document.createElement('div');
+            timeEl.className = 'sisapras-lh-time';
+            timeEl.textContent = item.logged_in_at || '-';
+
+            const badge = document.createElement('span');
+            badge.className = 'sisapras-lh-badge st-' + String(item.status || 'nonaktif').replace(/[^a-z0-9_]/gi, '');
+            badge.textContent = item.status_label || item.status || '-';
+
+            top.appendChild(timeEl);
+            top.appendChild(badge);
+            card.appendChild(top);
+
+            const meta = document.createElement('div');
+            meta.className = 'sisapras-lh-meta';
+
+            const devSpan = document.createElement('span');
+            devSpan.textContent = 'Perangkat: ' + (item.device_label || '-');
+
+            const ipSpan = document.createElement('span');
+            ipSpan.textContent = 'IP: ' + (item.ip_address || '-');
+
+            const portalSpan = document.createElement('span');
+            portalSpan.textContent = item.portal_label || '';
+
+            meta.appendChild(devSpan);
+            meta.appendChild(ipSpan);
+            if (item.portal_label) meta.appendChild(portalSpan);
+            card.appendChild(meta);
+
+            if (item.notes) {
+              const sub = document.createElement('div');
+              sub.className = 'sisapras-lh-sub';
+              sub.textContent = item.notes;
+              card.appendChild(sub);
+            }
+
+            listEl.appendChild(card);
+          });
+        }
+
+        function fetchMyLoginHistory() {
+          const listEl = document.getElementById('sisaprasLhList');
+          if (listEl) {
+            listEl.innerHTML = '<div class="sisapras-lh-empty">Memuat riwayat login...</div>';
+          }
+
+          fetch('/account/login-history', {
+            headers: {
+              'Accept': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            credentials: 'same-origin'
+          })
+          .then(function(res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function(data) {
+            loadedOnce = true;
+            renderHistoryItems(data && data.items ? data.items : []);
+          })
+          .catch(function() {
+            if (listEl) {
+              listEl.innerHTML = '<div class="sisapras-lh-empty">Gagal memuat riwayat login. Klik Muat Ulang untuk mencoba lagi.</div>';
+            }
+          });
+        }
+
+        function switchProfileTab(tabName) {
+          const isHistory = tabName === 'history';
+          tabProfilBtn.classList.toggle('active', !isHistory);
+          tabHistoryBtn.classList.toggle('active', isHistory);
+          form.style.display = isHistory ? 'none' : '';
+          historyPane.classList.toggle('active', isHistory);
+          historyFooter.classList.toggle('active', isHistory);
+
+          if (isHistory && !loadedOnce) {
+            fetchMyLoginHistory();
+          }
+        }
+
+        tabProfilBtn.addEventListener('click', function() {
+          switchProfileTab('profil');
+        });
+
+        tabHistoryBtn.addEventListener('click', function() {
+          switchProfileTab('history');
+        });
+
+        const refreshBtn = document.getElementById('sisaprasLhRefreshBtn');
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', fetchMyLoginHistory);
+        }
+
+        window.openMyLoginHistoryModal = function() {
+          const dd = document.getElementById('userDropdown');
+          if (dd) {
+            dd.style.display = 'none';
+            dd.classList.remove('active');
+          }
+          if (typeof window.openProfileModal === 'function') {
+            window.openProfileModal();
+          } else if (typeof window.openModal === 'function') {
+            window.openModal('modalProfile');
+          } else {
+            modal.classList.add('active');
+          }
+          switchProfileTab('history');
+          fetchMyLoginHistory();
+        };
+
+        // Tambahkan tombol pintas "Riwayat Login Saya" pada dropdown Kelola Akun
+        const dropdownLinks = document.querySelector('#userDropdown .user-dropdown-links');
+        if (dropdownLinks && !dropdownLinks.querySelector('[data-lh-shortcut="1"]')) {
+          const firstBtn = dropdownLinks.querySelector('button.user-dropdown-btn');
+          const shortcutBtn = document.createElement('button');
+          shortcutBtn.type = 'button';
+          shortcutBtn.className = 'user-dropdown-btn';
+          shortcutBtn.setAttribute('data-lh-shortcut', '1');
+          shortcutBtn.innerHTML =
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+            '<span>Riwayat Login Saya</span>';
+          shortcutBtn.addEventListener('click', function() {
+            window.openMyLoginHistoryModal();
+          });
+
+          if (firstBtn && firstBtn.nextSibling) {
+            dropdownLinks.insertBefore(shortcutBtn, firstBtn.nextSibling);
+          } else {
+            dropdownLinks.appendChild(shortcutBtn);
+          }
+        }
+      })();
     });
   })();
 </script>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  // Handle static form submissions gracefully on Cloudflare Pages
-  document.querySelectorAll('form').forEach(function (form) {
-    var action = form.getAttribute('action') || '';
+(function () {
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form) return;
     var method = (form.getAttribute('method') || 'GET').toUpperCase();
-
-    if (action.indexOf('login') !== -1 && method === 'POST') {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var idInput = form.querySelector('input[name="nomor_induk"]');
-        var val = idInput ? idInput.value.trim() : '';
-        if (val.indexOf('1985') === 0) {
-          window.location.href = 'admin-dashboard.html';
-        } else if (val.indexOf('199') === 0 || val.indexOf('197') === 0) {
-          window.location.href = 'pengelola-dashboard.html';
-        } else {
-          window.location.href = 'mahasiswa-dashboard.html';
-        }
-      });
-    } else if (action.indexOf('logout') !== -1 || (form.innerText && form.innerText.toLowerCase().indexOf('keluar') !== -1)) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        window.location.href = 'login.html';
-      });
-    } else if (action.indexOf('mahasiswa-peminjaman-alat.html') !== -1 && method === 'GET') {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var qInput = form.querySelector('input[name="q"]');
-        var q = qInput ? qInput.value.trim().toLowerCase() : '';
-        document.querySelectorAll('.item-card').forEach(function (card) {
-          var text = (card.innerText || '').toLowerCase();
-          card.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
-        });
-      });
-    } else if (method === 'POST' || method === 'PUT' || method === 'DELETE') {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        alert('Mode Mockup Statis: Perubahan tidak disimpan ke server database.');
-      });
+    if (method === 'POST') {
+      e.preventDefault();
+      alert('Mode Mockup Statis: pengiriman data form hanya aktif pada aplikasi Laravel.');
     }
   });
-});
+})();
 </script>
 </body>
 </html>
