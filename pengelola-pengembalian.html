@@ -1765,7 +1765,7 @@
 
               <!-- 4. Keluar (Logout) -->
               <form action="/logout" method="POST" style="margin:0;">
-                <input type="hidden" name="_token" value="T05vXh9LLw3RL15ryX685KnbyPyTKUgbUvjfzuMM" autocomplete="off">                <button type="submit" class="user-dropdown-btn logout">
+                <input type="hidden" name="_token" value="9Ld4lAnxfYUy4ezedD3AAttpa7enPzI8d0hVeKCm" autocomplete="off">                <button type="submit" class="user-dropdown-btn logout">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                   <span>Keluar (Logout)</span>
                 </button>
@@ -2138,7 +2138,7 @@
             </div>
             <textarea id="mCatatanLaboranInput" class="laboran-report-input" rows="2">Pengecekan fisik selesai, kabel dan splitter diuji display tampil normal, siap dipinjamkan kembali.</textarea>
             <div class="laboran-report-meta">
-              Lokasi Simpan: <strong id="mLokasiSimpan">Ruang Inventaris</strong> | Laboran: Fahrul, S.Pd., M.T. (01 Dec 2026, 10:53 WITA)
+              Lokasi Simpan: <strong id="mLokasiSimpan">Ruang Inventaris</strong> | Laboran: Fahrul, S.Pd., M.T. (01 Dec 2026, 11:25 WITA)
             </div>
           </div>
         </div>
@@ -2155,7 +2155,7 @@
           
           <!-- Form Setujui Pengembalian -->
           <form id="formApproveReturn" method="POST" action="" style="margin:0;">
-            <input type="hidden" name="_token" value="T05vXh9LLw3RL15ryX685KnbyPyTKUgbUvjfzuMM" autocomplete="off">            <input type="hidden" name="catatan_laboran" id="inputCatatanLaboran">
+            <input type="hidden" name="_token" value="9Ld4lAnxfYUy4ezedD3AAttpa7enPzI8d0hVeKCm" autocomplete="off">            <input type="hidden" name="catatan_laboran" id="inputCatatanLaboran">
             <input type="hidden" name="lokasi_simpan" id="inputLokasiSimpan">
             <button type="submit" class="btn-approve-return">Setujui Pengembalian &amp; Tutup Tiket</button>
           </form>
@@ -2177,7 +2177,7 @@
         Tuliskan rincian bagian barang yang rusak, cacat, atau aksesori yang hilang untuk dipertanggungjawabkan mahasiswa peminjam.
       </p>
       <form id="formRejectDamage" method="POST" action="">
-        <input type="hidden" name="_token" value="T05vXh9LLw3RL15ryX685KnbyPyTKUgbUvjfzuMM" autocomplete="off">        <textarea name="alasan_kendala" rows="3" required placeholder="Contoh: Pin port HDMI bengkok / adaptor tidak dikembalikan / kabel lecet..." style="width: 100%; border: 1.2px solid #CBD5E1; border-radius: 6px; padding: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; outline: none; margin-bottom: 16px;"></textarea>
+        <input type="hidden" name="_token" value="9Ld4lAnxfYUy4ezedD3AAttpa7enPzI8d0hVeKCm" autocomplete="off">        <textarea name="alasan_kendala" rows="3" required placeholder="Contoh: Pin port HDMI bengkok / adaptor tidak dikembalikan / kabel lecet..." style="width: 100%; border: 1.2px solid #CBD5E1; border-radius: 6px; padding: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; outline: none; margin-bottom: 16px;"></textarea>
         
         <div style="display: flex; justify-content: flex-end; gap: 8px;">
           <button type="button" class="btn-cancel" onclick="document.getElementById('modalDamage').classList.remove('active')">Batal</button>
@@ -2199,7 +2199,7 @@
       </div>
 
       <form action="/profile/update" method="POST">
-        <input type="hidden" name="_token" value="T05vXh9LLw3RL15ryX685KnbyPyTKUgbUvjfzuMM" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+        <input type="hidden" name="_token" value="9Ld4lAnxfYUy4ezedD3AAttpa7enPzI8d0hVeKCm" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
           <!-- Kartu Identitas Singkat -->
           <div style="display: flex; align-items: center; gap: 14px; background: #F8FAFC; padding: 12px 14px; border-radius: 8px; border: 1px solid #E2E8F0;">
             <div class="user-avatar-initial" style="width: 44px; height: 44px; font-size: 16px; flex-shrink: 0;">
@@ -2264,7 +2264,7 @@
       </div>
 
       <form action="/profile/password" method="POST">
-        <input type="hidden" name="_token" value="T05vXh9LLw3RL15ryX685KnbyPyTKUgbUvjfzuMM" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;">
+        <input type="hidden" name="_token" value="9Ld4lAnxfYUy4ezedD3AAttpa7enPzI8d0hVeKCm" autocomplete="off">        <div class="modal-body" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;">
           <div>
             <label style="font-size: 10.5px; font-weight: 600; color: #334155; margin-bottom: 4px; display: block;">Kata Sandi Saat Ini</label>
             <input type="password" name="current_password" required maxlength="32" placeholder="Masukkan kata sandi lama Anda" style="width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; box-sizing: border-box;">
