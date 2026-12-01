@@ -1753,7 +1753,7 @@
 
                 <!-- 3. Keluar (Logout) -->
                 <form action="/logout" method="POST" style="margin: 0;">
-                  <input type="hidden" name="_token" value="WggfPzbmRPWOOtM2JsgkF3qumRs2jcIHwNXkjOnU" autocomplete="off">                  <button type="submit" class="user-dropdown-btn logout">
+                  <input type="hidden" name="_token" value="msWB5ATiOUqsuhVjDiHwVNONyePMMbRd5bw34ZVQ" autocomplete="off">                  <button type="submit" class="user-dropdown-btn logout">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     <span>Keluar (Logout)</span>
                   </button>
@@ -1775,7 +1775,7 @@
             <h2 class="bebas-panel-head">Ajukan Bebas Sarpras</h2>
 
             <form method="POST" action="/mahasiswa/bebas-pinjam">
-              <input type="hidden" name="_token" value="WggfPzbmRPWOOtM2JsgkF3qumRs2jcIHwNXkjOnU" autocomplete="off">              <label for="keperluanSelectNew" class="bebas-field-label">Keperluan Surat</label>
+              <input type="hidden" name="_token" value="msWB5ATiOUqsuhVjDiHwVNONyePMMbRd5bw34ZVQ" autocomplete="off">              <label for="keperluanSelectNew" class="bebas-field-label">Keperluan Surat</label>
               <select id="keperluanSelectNew" class="bebas-input-clean" onchange="handleKeperluanSelect('keperluanSelectNew', 'keperluanCustomWrapNew', 'keperluanInputNew')">
                                   <option value="Pemberkasan Yudisium &amp; Wisuda Sarjana FT UNM">Pemberkasan Yudisium &amp; Wisuda Sarjana FT UNM</option>
                                   <option value="Persyaratan Ujian Tutup / Tugas Akhir (Skripsi)">Persyaratan Ujian Tutup / Tugas Akhir (Skripsi)</option>
@@ -2217,7 +2217,7 @@
       </div>
 
       <form method="POST" action="/mahasiswa/peminjaman/batch" id="formBatchCheckout" onsubmit="return handleBatchSubmit(event)">
-        <input type="hidden" name="_token" value="WggfPzbmRPWOOtM2JsgkF3qumRs2jcIHwNXkjOnU" autocomplete="off">        <input type="hidden" name="cart_items" id="batchCartItems">
+        <input type="hidden" name="_token" value="msWB5ATiOUqsuhVjDiHwVNONyePMMbRd5bw34ZVQ" autocomplete="off">        <input type="hidden" name="cart_items" id="batchCartItems">
 
         <div class="modal-body" style="padding: 16px 20px; max-height: calc(88vh - 120px); overflow-y: auto;">
 
@@ -2269,7 +2269,7 @@
         <button type="button" class="btn-close-modal" onclick="closeModal('modalProfile')">×</button>
       </div>
       <form action="/profile/update" method="POST">
-        <input type="hidden" name="_token" value="WggfPzbmRPWOOtM2JsgkF3qumRs2jcIHwNXkjOnU" autocomplete="off">        <div class="modal-body">
+        <input type="hidden" name="_token" value="msWB5ATiOUqsuhVjDiHwVNONyePMMbRd5bw34ZVQ" autocomplete="off">        <div class="modal-body">
           <!-- Kartu Identitas Singkat (Persis Pengelola) -->
           <div style="display: flex; align-items: center; gap: 14px; background: #F8FAFC; padding: 12px 14px; border-radius: 8px; border: 1px solid #E2E8F0; margin-bottom: 12px;">
             <div class="user-avatar-initial" style="width: 44px; height: 44px; font-size: 16px; flex-shrink: 0;">
@@ -2356,7 +2356,7 @@
         <button type="button" class="btn-close-modal" onclick="closeModal('modalChangePassword')">×</button>
       </div>
       <form action="/profile/password" method="POST">
-        <input type="hidden" name="_token" value="WggfPzbmRPWOOtM2JsgkF3qumRs2jcIHwNXkjOnU" autocomplete="off">        <div class="modal-body">
+        <input type="hidden" name="_token" value="msWB5ATiOUqsuhVjDiHwVNONyePMMbRd5bw34ZVQ" autocomplete="off">        <div class="modal-body">
           <div class="form-group">
             <label class="form-label">Kata Sandi Saat Ini <span class="req">*</span></label>
             <input type="password" name="current_password" class="form-input" placeholder="Masukkan kata sandi lama Anda" maxlength="32" required>
