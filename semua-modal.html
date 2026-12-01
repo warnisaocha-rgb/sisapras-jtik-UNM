@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semua Modal dan Popup — SI-SAPRAS JTIK FT UNM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E9EDF2;
+      color: #0F172A;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #08296E;
+      border-bottom: 2px solid #CBD5E1;
+      padding-bottom: 8px;
+    }
+    .modal-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+    }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
+      width: 520px;
+    }
+    .modal-card.wide { width: 620px; }
+    .modal-card.compact { width: 430px; }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #08296E;
+    }
+    .close-x {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: #08296E; color: #FFFFFF; }
+    .btn-orange { background: #ED7411; color: #FFFFFF; }
+    .btn-danger { background: #DC2626; color: #FFFFFF; }
+    .btn-green { background: #059669; color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: #334155; border-color: #CBD5E1; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-label { font-size: 12px; font-weight: 600; color: #334155; }
+    .field-box {
+      padding: 9px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 12.5px;
+    }
+    .field-box.muted { color: #64748B; background: #F8FAFC; }
+    .info-banner {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .warn-banner {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      color: #9A3412;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .step-val {
+      width: 44px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0F172A;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-blue { background: #DBEAFE; color: #1D4ED8; }
+    .pill-yellow { background: #FEF3C7; color: #B45309; }
+    .pill-green { background: #D1FAE5; color: #047857; }
+    .pill-red { background: #FEE2E2; color: #B91C1C; }
+    .pill-indigo { background: #E0E7FF; color: #4338CA; }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid #E2E8F0;
+    }
+    .mini-table th {
+      background: #F8FAFC;
+      color: #475569;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      font-weight: 700;
+    }
+    .mini-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+    }
+    .timeline-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .timeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .dot.done { background: #059669; }
+    .dot.active { background: #ED7411; }
+    .dot.wait { background: #CBD5E1; }
+    .cert-sheet {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 18px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .cert-header {
+      text-align: center;
+      border-bottom: 2px solid #08296E;
+      padding-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="section-group" id="Bagian Portal dan Login">
+    <h2 class="section-title">1. Modal Portal dan Login</h2>
+    <div class="modal-grid">
+      <div class="modal-card compact" id="Modal Lupa Kata Sandi">
+        <div class="modal-head">
+          <h3>Atur Ulang Kata Sandi</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="info-banner">Masukkan email akun terdaftar untuk menerima tautan pengaturan ulang kata sandi.</div>
+          <div class="field-group">
+            <div class="field-label">Email Terdaftar</div>
+            <div class="field-box muted">mahasiswa@unm.ac.id</div>
+          </div>
+          <div class="warn-banner">Keamanan login: salah sandi 3x ditahan 3 menit, salah 5x ditahan 5 menit dan dikirim pemberitahuan via email.</div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Batal</div>
+          <div class="btn btn-primary">Kirim Tautan Reset</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-group" id="Bagian Modal Mahasiswa">
+    <h2 class="section-title">2. Semua Modal dan Popup Mahasiswa</h2>
+    <div class="modal-grid">
+
+      <div class="modal-card" id="Modal Detail Barang dan Opsi">
+        <div class="modal-head">
+          <h3>Detail Barang: MikroTik RB951Ui-2HnD</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex; gap:14px; align-items:center;">
+            <div style="width:96px; height:76px; background:#F1F5F9; border:1px solid #E2E8F0; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#64748B;">Foto Alat</div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <div style="font-weight:700; font-size:14px; color:#08296E;">MikroTik RB951Ui-2HnD</div>
+              <div style="color:#64748B; font-size:12px;">Laboratorium Jaringan • Kode: NET-MT-01</div>
+              <div><span class="pill pill-green">Tersedia: 8 Unit</span></div>
+            </div>
+          </div>
+          <div class="stepper-row">
+            <div>
+              <div style="font-weight:700; color:#0F172A;">Jumlah Peminjaman</div>
+              <div style="font-size:11.5px; color:#64748B;">Maks. 8 unit</div>
+            </div>
+            <div class="stepper">
+              <div class="step-btn">-</div>
+              <div class="step-val">1</div>
+              <div class="step-btn">+</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-primary">Masukkan Keranjang</div>
+          <div class="btn btn-orange">Pinjam Sekarang</div>
+        </div>
+      </div>
+
+      <div class="modal-card" id="Modal Pinjam Sekarang">
+        <div class="modal-head">
+          <h3>Ajukan Peminjaman Cepat</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="info-banner"><strong>MikroTik RB951Ui-2HnD</strong> — 1 Unit (Laboratorium)</div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">Tanggal Pinjam</div>
+              <div class="field-box">01 Des 2026</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">Tanggal Kembali</div>
+              <div class="field-box">02 Des 2026</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">Jam Mulai</div>
+              <div class="field-box">08:00 WITA</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">Jam Selesai</div>
+              <div class="field-box">15:00 WITA</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Dosen Penanggung Jawab</div>
+            <div class="field-box">Dr. Eng. Dosen Pengampu, M.T.</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Keperluan Peminjaman</div>
+            <div class="field-box muted">Praktikum Jaringan Komputer Kelas B</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Batal</div>
+          <div class="btn btn-orange">Kirim Pengajuan</div>
+        </div>
+      </div>
+
+      <div class="modal-card wide" id="Modal Keranjang Peminjaman">
+        <div class="modal-head">
+          <h3>Formulir Pengajuan Pinjam (Keranjang)</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Barang</th>
+                <th>Lokasi</th>
+                <th>Jumlah</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MikroTik RB951Ui</strong></td>
+                <td>Laboratorium</td>
+                <td>1 Unit</td>
+                <td><span class="pill pill-red">Hapus</span></td>
+              </tr>
+              <tr>
+                <td><strong>Arduino UNO R3</strong></td>
+                <td>Bengkel IT</td>
+                <td>2 Unit</td>
+                <td><span class="pill pill-red">Hapus</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">Tanggal &amp; Jam Pinjam</div>
+              <div class="field-box">01 Des 2026, 08:00 WITA</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">Rencana Kembali</div>
+              <div class="field-box">02 Des 2026, 15:00 WITA</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Keperluan</div>
+            <div class="field-box muted">Proyek Akhir Mata Kuliah Sistem Tertanam</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Tutup</div>
+          <div class="btn btn-orange">Ajukan Semua (2 Barang)</div>
+        </div>
+      </div>
+
+      <div class="modal-card wide" id="Modal Detail Tiket Pinjam">
+        <div class="modal-head">
+          <h3>Detail Tiket TRX-2026-0035</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:12px; color:#64748B;">Status Tiket</div>
+              <span class="pill pill-indigo">Diproses Sebagian</span>
+              <div style="font-size:11.5px; color:#475569; margin-top:4px;">1 disetujui, 2 menunggu ACC, 1 ditolak</div>
+            </div>
+            <div style="text-align:right; font-size:12px; color:#475569;">
+              <div><strong>Keperluan:</strong> Praktikum Jaringan</div>
+              <div><strong>Dosen:</strong> Muh. Yusuf, S.Pd., M.T.</div>
+            </div>
+          </div>
+          <div class="timeline-box">
+            <div class="timeline-step"><div class="dot done"></div><div><strong>1. Pengajuan Dikirim</strong> — 30 Nov 2026, 08:00 WITA</div></div>
+            <div class="timeline-step"><div class="dot active"></div><div><strong>2. Verifikasi Pengelola</strong> — Sebagian item sudah diputuskan</div></div>
+            <div class="timeline-step"><div class="dot wait"></div><div><strong>3. Serah Terima dan Pengembalian</strong> — Menunggu selesai</div></div>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Barang</th><th>Ruangan</th><th>Jumlah</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>MikroTik</td><td>Laboratorium</td><td>1 Unit</td><td><span class="pill pill-blue">Disetujui</span></td></tr>
+              <tr><td>Switch 24 Port</td><td>Bengkel IT</td><td>1 Unit</td><td><span class="pill pill-yellow">Menunggu ACC</span></td></tr>
+              <tr><td>Proyektor</td><td>Administrasi</td><td>1 Unit</td><td><span class="pill pill-red">Ditolak</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Tutup</div>
+        </div>
+      </div>
+
+      <div class="modal-card compact" id="Modal Konfirmasi Batalkan Pinjaman">
+        <div class="modal-head">
+          <h3>Batalkan Permohonan</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="warn-banner">Apakah Anda yakin ingin membatalkan permohonan tiket <strong>TRX-2026-0034</strong> yang masih menunggu verifikasi?</div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Kembali</div>
+          <div class="btn btn-danger">Ya, Batalkan</div>
+        </div>
+      </div>
+
+      <div class="modal-card wide" id="Modal Pratinjau Surat Bebas Sarpras">
+        <div class="modal-head">
+          <h3>Pratinjau Surat Keterangan Bebas Sarpras</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="cert-sheet">
+            <div class="cert-header">
+              <div style="font-weight:800; color:#08296E; font-size:13px;">JURUSAN TEKNIK INFORMATIKA DAN KOMPUTER</div>
+              <div style="font-size:11px; color:#475569;">FAKULTAS TEKNIK UNIVERSITAS NEGERI MAKASSAR</div>
+            </div>
+            <div style="text-align:center; font-weight:700; text-decoration:underline; margin-top:4px;">SURAT KETERANGAN BEBAS PINJAM SARPRAS</div>
+            <div>Nama: <strong>Warnisyah Armin</strong> | NIM: <strong>250210500034</strong></div>
+            <div>Dinyatakan <strong>BEBAS TANGGUNGAN</strong> peminjaman alat, bahan, dan sarana laboratorium JTIK FT UNM.</div>
+            <div style="text-align:right; margin-top:10px; color:#475569;">Makassar, 01 Desember 2026 • Pengelola Lab JTIK</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Tutup</div>
+          <div class="btn btn-primary">Cetak / Unduh PDF</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-group" id="Bagian Modal Pengelola">
+    <h2 class="section-title">3. Semua Modal dan Popup Pengelola</h2>
+    <div class="modal-grid">
+
+      <div class="modal-card" id="Modal Detail dan ACC Pengelola">
+        <div class="modal-head">
+          <h3>Tinjau Pengajuan TRX-2026-0035</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="info-banner"><strong>Pemohon:</strong> Warnisyah Armin (250210500034) • <strong>Barang:</strong> MikroTik (1 Unit)</div>
+          <div class="field-group">
+            <div class="field-label">Keperluan Mahasiswa</div>
+            <div class="field-box muted">Praktikum Jaringan Komputer Pertemuan 7</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Catatan Pengelola</div>
+            <div class="field-box muted">Silakan ambil di loket Lab Jaringan sesuai jam peminjaman.</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-danger">Tolak</div>
+          <div class="btn btn-green">Setujui (ACC)</div>
+        </div>
+      </div>
+
+      <div class="modal-card compact" id="Modal Tolak Pengajuan">
+        <div class="modal-head">
+          <h3>Alasan Penolakan Pengajuan</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="field-group">
+            <div class="field-label">Catatan Alasan Penolakan</div>
+            <div class="field-box muted">Jadwal bentrok dengan kegiatan praktikum terjadwal di ruangan yang sama.</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Batal</div>
+          <div class="btn btn-danger">Konfirmasi Tolak</div>
+        </div>
+      </div>
+
+      <div class="modal-card" id="Modal Verifikasi Pengembalian Fisik">
+        <div class="modal-head">
+          <h3>Verifikasi Kondisi Fisik Pengembalian</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="field-row">
+            <div style="border:1px solid #CBD5E1; border-radius:8px; padding:18px; text-align:center; background:#F8FAFC; font-size:12px; color:#64748B;">Foto Saat Dipinjam (Before)</div>
+            <div style="border:1px solid #CBD5E1; border-radius:8px; padding:18px; text-align:center; background:#F8FAFC; font-size:12px; color:#64748B;">Foto Dikembalikan (After)</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Kondisi Fisik Setelah Cek</div>
+            <div class="field-box">Baik dan Lengkap</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Tutup</div>
+          <div class="btn btn-green">Sahkan Pengembalian</div>
+        </div>
+      </div>
+
+      <div class="modal-card compact" id="Modal Verifikasi Bebas Pinjam">
+        <div class="modal-head">
+          <h3>Verifikasi Bebas Pinjam Mahasiswa</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="info-banner">Mahasiswa <strong>Warnisyah Armin (250210500034)</strong> tidak memiliki tanggungan alat yang belum kembali.</div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-danger">Tahan</div>
+          <div class="btn btn-green">Sahkan Bebas Pinjam</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-group" id="Bagian Modal Admin">
+    <h2 class="section-title">4. Semua Modal dan Popup Admin</h2>
+    <div class="modal-grid">
+
+      <div class="modal-card" id="Modal Tambah dan Edit Sarpras">
+        <div class="modal-head">
+          <h3>Tambah / Edit Data Sarpras</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">Kode Sarpras</div>
+              <div class="field-box">NET-MT-01</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">Kategori</div>
+              <div class="field-box">Alat Jaringan</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Nama Barang</div>
+            <div class="field-box">MikroTik RB951Ui-2HnD</div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">Ruangan Penyimpanan</div>
+              <div class="field-box">Laboratorium</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">Stok Tersedia</div>
+              <div class="field-box">8</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Batal</div>
+          <div class="btn btn-primary">Simpan Data</div>
+        </div>
+      </div>
+
+      <div class="modal-card" id="Modal Tambah dan Edit Ruangan">
+        <div class="modal-head">
+          <h3>Tambah / Edit Ruangan</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="field-group">
+            <div class="field-label">Nama Ruangan</div>
+            <div class="field-box">Laboratorium Jaringan Komputer</div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">Lokasi Gedung</div>
+              <div class="field-box">Gedung JTIK Lantai 2</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">Pengelola Utama</div>
+              <div class="field-box">Fahrul, S.Pd., M.T.</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Batal</div>
+          <div class="btn btn-primary">Simpan Ruangan</div>
+        </div>
+      </div>
+
+      <div class="modal-card" id="Modal Tambah Akun Pengguna">
+        <div class="modal-head">
+          <h3>Tambah Akun Pengguna</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="field-group">
+            <div class="field-label">Nama Lengkap</div>
+            <div class="field-box">Nama Pengguna Baru</div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">NIM / NIP</div>
+              <div class="field-box">250210500001</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">Peran (Role)</div>
+              <div class="field-box">Mahasiswa</div>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Email</div>
+            <div class="field-box muted">user@unm.ac.id</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Batal</div>
+          <div class="btn btn-primary">Simpan Akun</div>
+        </div>
+      </div>
+
+      <div class="modal-card compact" id="Modal Konfirmasi Hapus Data">
+        <div class="modal-head">
+          <h3>Konfirmasi Hapus Data</h3>
+          <div class="close-x">×</div>
+        </div>
+        <div class="modal-body">
+          <div class="warn-banner">Data yang dihapus tidak dapat dikembalikan. Lanjutkan menghapus data terpilih?</div>
+        </div>
+        <div class="modal-foot">
+          <div class="btn btn-outline">Batal</div>
+          <div class="btn btn-danger">Hapus Permanen</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
